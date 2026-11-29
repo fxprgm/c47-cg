@@ -38,6 +38,12 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-11-29: synced with C47 upstream 55ad111a (17 commits: XFN's XSD and XSHOW, buffer bounds
+  in figlabel and the GTK file paths, an AIM input fix, KEYS.R, DMCP5 3.58); the three patches
+  applied unchanged. PC build, key and layout scripts, big-endian ppc (91,043 tests now, the same
+  1,871 width failures on both CPUs) and the emulator (start, keys, save, load, MENU and back)
+  all pass.
+
 - 2026-11-27: README: "complete C47 firmware" up front, "Not done yet" became "Limitations"
   (a Reddit reader took the old wording to mean the port was half done).
 - 2026-11-27: synced with C47 upstream cf13596e (21 commits: restore and export hardening,
