@@ -7,7 +7,11 @@ underneath, and that key's **f** (orange) and **g** (blue) functions above.
 <div class="kb-legend"><span><b class="f">orange</b>: press SHIFT (the R47's f) first</span>
 <span><b class="g">blue</b>: press ALPHA (the R47's g) first</span></div>
 
+<p class="print-button"><button onclick="window.print()">Print the keyboard map</button></p>
+
 {{keyboard}}
+
+<p class="print-only">C47 for the fx-CG50 · fxprgm.github.io/c47-cg/keyboard.html</p>
 
 A few things to know:
 
@@ -22,3 +26,17 @@ A few things to know:
 - **MENU** goes to the Casio main menu (C47 saves its state first); opening C47 again brings
   you back where you were. **SHIFT then AC/ON** switches the calculator off, also after saving.
 - **◀ and ▶** do nothing yet.
+
+<div class="keymap-figure" markdown="1">
+
+## R47 and CG50 side by side
+
+I don't know if this mapping keyboard will help or not, but here it is: the R47's keyboard on
+the left, the CG50's on the right, and an arrow from each R47 key to the CG50 key that does
+the same.
+
+<a href="img/keymap.svg"><img src="img/keymap.svg" alt="The R47 keyboard and the CG50 keyboard side by side, with an arrow from each R47 key to its CG50 key" class="keymap"></a>
+
+(Click it to see it full size.)
+
+</div>

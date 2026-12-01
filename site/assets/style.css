@@ -142,8 +142,8 @@ main ol > li { margin-bottom: 0.8rem; }
 .kb-fg { display: flex; justify-content: space-between; width: 100%; padding: 0 4px; font-size: 0.68rem; font-weight: 650; min-height: 1.1em; }
 .kb-fg .f { color: #f5a742; }
 .kb-fg .g { color: #79bdf0; }
-.kb-cg { font-size: 0.95rem; font-weight: 600; margin-top: auto; }
-.kb-r47 { font-size: 0.72rem; color: #c9cbcf; min-height: 1.1em; margin-top: 2px; }
+.kb-cg { font-size: 0.92rem; font-weight: 600; margin-top: auto; }
+.kb-r47 { font-size: 0.86rem; font-weight: 650; color: #e9d8a6; min-height: 1.1em; margin-top: 3px; }
 .kb-key.softkeys { background: #d9d6ce; color: #1d1f21; }
 .kb-key.softkeys .kb-r47 { color: #4b4e53; }
 .kb-key.kb-shift-f { background: #c9a227; color: #1d1f21; }
@@ -163,7 +163,7 @@ main ol > li { margin-bottom: 0.8rem; }
   .kb-key { min-height: 60px; }
   .kb-fg { font-size: 0.55rem; padding: 0 2px; flex-direction: column; align-items: center; }
   .kb-cg { font-size: 0.8rem; }
-  .kb-r47 { font-size: 0.6rem; }
+  .kb-r47 { font-size: 0.68rem; }
 }
 
 /* the home page */
@@ -174,3 +174,48 @@ main ol > li { margin-bottom: 0.8rem; }
 .card:hover { border-color: var(--muted); }
 .card b { display: block; margin-bottom: 0.2rem; }
 .card span { color: var(--muted); font-size: 0.9rem; }
+
+.print-only { display: none; }
+
+/* the side-by-side figure */
+img.keymap { display: block; width: 100%; height: auto; margin: 1rem 0; }
+.print-button button {
+  font: 600 0.9rem system-ui, sans-serif; padding: 0.45em 1em; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer;
+}
+
+/* printing: the keyboard map alone on its page, light keys with outlines (no ink-heavy
+   backgrounds, which browsers leave out anyway), the legends in colour */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  :root { --fg: #000; --muted: #333; --f: #b35900; --g: #0b5fa0; }
+  html { font-size: 11pt; }
+  body { background: #fff; color: #000; }
+  header.top, footer, .print-button, main > p:not(.kb-legend-wrap), main > ul, .keymap-figure { display: none; }
+  main.wrap { max-width: none; padding: 0; }
+  h1 { font-size: 16pt; margin: 0 0 4mm; }
+  .kb-legend { color: #000; margin-bottom: 3mm; }
+  .keyboard {
+    background: #fff; border: 1.5pt solid #000; border-radius: 10pt;
+    max-width: none; width: 100%; padding: 4mm 3mm; gap: 2.6mm; margin: 0;
+    break-inside: avoid;
+  }
+  .kb-row { gap: 2mm; }
+  .kb-key {
+    background: #fff !important; color: #000 !important; border: 1pt solid #000;
+    box-shadow: none; min-height: 19mm; border-radius: 4pt; padding: 1mm 0.5mm 1.2mm;
+  }
+  .kb-fg { font-size: 8pt; }
+  .kb-fg .f { color: var(--f) !important; }
+  .kb-fg .g { color: var(--g) !important; }
+  .kb-cg { font-size: 11pt; color: #000; }
+  .kb-r47 { font-size: 10pt; font-weight: 700; color: #000 !important; }
+  .kb-key.kb-shift-f { border: 2.2pt solid #c9a227; }
+  .kb-key.kb-shift-g { border: 2.2pt solid #c0392b; }
+  .kb-key.kb-shift-f .kb-r47 { color: var(--f) !important; }
+  .kb-key.kb-shift-g .kb-r47 { color: var(--g) !important; }
+  .kb-key.softkeys { background: #eee !important; }
+  .kb-key.unused { border-style: dashed; color: #666 !important; }
+  .kb-note { color: #444; font-size: 7pt; }
+  main > p.print-only { display: block; margin-top: 3mm; font-size: 8pt; color: #444; text-align: right; }
+}

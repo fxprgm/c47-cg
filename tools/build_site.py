@@ -224,6 +224,10 @@ def main():
                .replace("{{nav}}", nav).replace("{{body}}", body))
         with open(os.path.join(OUT, fname[:-3] + ".html"), "w", encoding="utf-8") as f:
             f.write(doc)
+    # the R47 and CG50 keyboards side by side (tools/keymap_figure.py), for the keyboard page
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "keymap_figure.py"),
+                    os.path.join(out_img, "keymap.svg")], check=True, stdout=subprocess.DEVNULL)
     print(f"built {len(NAV)} pages in {OUT}")
 
 

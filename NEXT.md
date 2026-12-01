@@ -42,6 +42,8 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-01: keyboard page: a print version (light keys, one A4 page, a Print button), the
+  R47 names larger, and the R47/CG50 side-by-side figure (tools/keymap_figure.py) below.
 - 2026-12-01: the website (site/, tools/build_site.py, tools/site_shots.py, pages workflow):
   home, the keyboard map (CG50 keys with the R47 keys and their f/g functions, from
   C47's RefDB47 keyboard table via fxprgm/c47-manual), "First steps".
