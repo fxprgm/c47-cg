@@ -1,0 +1,57 @@
+# Screens of the how-to "Graph a function" (site/pages/howto-graph.md): y = x^2 - 2.
+wait 2000
+key EXIT
+wait 300
+# f x: the EQN menu (empty), F1 = NEW: the equation editor
+key SHIFT_F MUL
+wait 300
+shot hg-eqn
+key F1
+wait 300
+shot hg-editor
+# x (the letter, on 3), F3 = ^
+key 3 F3
+wait 200
+shot hg-xpow
+# f F2 = NUM: digits and operators without g; then 2 - 2
+key SHIFT_F F2 2 SUB 2
+wait 300
+shot hg-typed
+# ENTER stores it in the EQN menu's list
+key ENTER
+wait 500
+shot hg-stored
+# f F6 = Graph; F5 = Graphs, the window
+key SHIFT_F F6
+wait 500
+shot hg-graphmenu
+key F5
+wait 300
+shot hg-window0
+key 3 CHS F1 3 F2 3 CHS F3 8 F4
+wait 300
+shot hg-window
+# F5 = Draw
+key F5
+wait 8000
+shot hg-plot
+# third page of the plot menu: f F2 = BOX off
+key DOWN DOWN
+wait 500
+shot hg-plot-p3
+key SHIFT_F F2
+wait 3000
+shot hg-plot-line
+key UP UP
+wait 500
+# g F2 = +ZOOMx
+key SHIFT_G F2
+wait 3000
+shot hg-zoom
+# EXIT twice: back to the EQN menu
+key EXIT
+wait 1000
+shot hg-exit1
+key EXIT
+wait 1000
+shot hg-exit2

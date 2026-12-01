@@ -42,6 +42,9 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-01: website: the menu on the left (sections; a Menu drop-down on phones); the
+  first how-to, "Graph a function" (the equation editor, its letters on the CG50, the
+  window, the plot menu); the keyboard print down to two thirds of a page (A4 or Letter).
 - 2026-12-01: keyboard page: a print version (light keys, one A4 page, large f/g legends and
   labels, a Print button), the R47 names larger, and the R47/CG50 side-by-side figure (tools/keymap_figure.py) below.
 - 2026-12-01: the website (site/, tools/build_site.py, tools/site_shots.py, pages workflow):

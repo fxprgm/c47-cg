@@ -19,7 +19,8 @@ Pages are Markdown files in site/pages, listed (in sections) in NAV below. Addit
     ![Caption](screen:NAME@stack)    cropped: status, stack, menu, top (status + stack),
                                      or x0,y0,x1,y1 in pixels
   {{keyboard}} on a line of its own: the CG50 keyboard with the R47 legends.
-  ::: tip ... ::: (each on its own line) around a box of Markdown.
+  ::: tip ... ::: (each on its own line) around a box of Markdown; indented in a list item, one
+  paragraph.
 """
 import html
 import json
@@ -43,6 +44,7 @@ NAV = [
         ("first-steps.md", "First steps"),
     ]),
     ("How to", [
+        ("howto-graph.md", "Graph a function"),
     ]),
 ]
 PAGES = [p for _, pages in NAV for p in pages]
@@ -91,6 +93,12 @@ def load_keys():
 
 KEYS, INDEX = load_keys()
 
+# C47's letters in alpha mode, by R47 key position (upstream assign.c, primaryAim): A-J on the
+# first two rows, K-M on x<>y CHS EEX, then N-Z on the digit rows (+ is the space)
+LETTER_POS = dict(zip("ABCDEFGHIJ", range(1, 11)))
+LETTER_POS.update(K=14, L=15, M=16, N=19, O=20, P=21, Q=22, R=24, S=25, T=26, U=27, V=29, W=30,
+                  X=31, Y=32, Z=34)
+
 
 def kbd(label, cls=""):
     return f'<kbd class="cg{(" " + cls) if cls else ""}">{html.escape(label)}</kbd>'
@@ -106,6 +114,13 @@ def render_key(spec):
         return f'<span class="press">{kbd("SHIFT" if spec == "f" else "ALPHA", "shift-" + spec)}{r47(spec, spec)}</span>'
     if re.fullmatch(r"F[1-6]", spec):
         return f'<span class="press">{kbd(spec, "fn")}</span>'
+    m = re.fullmatch(r"(f|g)\s+(F[1-6])", spec)
+    if m:                            # a shifted softkey: SHIFT F2
+        shift = kbd("SHIFT" if m.group(1) == "f" else "ALPHA", "shift-" + m.group(1))
+        return f'<span class="press">{shift}{kbd(m.group(2), "fn")}</span>'
+    m = re.fullmatch(r"a\s+([A-Za-z])", spec)
+    if m:                            # a letter in alpha mode (C47's layout, not the CG50's red letters)
+        return f'<span class="press">{kbd(KEYS[LETTER_POS[m.group(1).upper()]]["cg"])}{r47(m.group(1), "letter")}</span>'
     m = re.fullmatch(r"(f|g|s|cg)\s+(.+)", spec)
     if m:
         kind, name = m.group(1), m.group(2)
@@ -202,7 +217,12 @@ def page(md_text, out_img):
     md_text = re.sub(r"!\[([^\]]*)\]\(screen:([\w-]+)(?:@([\w,]+))?\)",
                      lambda m: screen(m.group(2), m.group(3), m.group(1), out_img), md_text)
     md_text = re.sub(r"^\{\{keyboard\}\}$", lambda m: keyboard_html(), md_text, flags=re.M)
-    # ::: tip ... ::: boxes
+    # ::: tip ... ::: boxes; indented (inside a list item), one paragraph in an inline span, so
+    # the list goes on around it
+    md_text = re.sub(r"^( +)::: *(\w+)\s*\n(.*?)^ +:::\s*$",
+                     lambda m: f'{m.group(1)}<span class="{m.group(2)}">'
+                               f'{" ".join(m.group(3).split())}</span>\n',
+                     md_text, flags=re.M | re.S)
     md_text = re.sub(r"^::: *(\w+)\s*\n(.*?)^:::\s*$",
                      lambda m: f'<div class="{m.group(1)}" markdown="1">\n{m.group(2)}\n</div>',
                      md_text, flags=re.M | re.S)

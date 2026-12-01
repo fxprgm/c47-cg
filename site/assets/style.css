@@ -121,6 +121,7 @@ kbd.cg.fn { background: #e8e6e0; color: #1d1f21; }
 .r47::after { content: ")"; }
 .r47.f { color: var(--f); font-weight: 600; }
 .r47.g { color: var(--g); font-weight: 600; }
+.r47.letter { color: var(--fg); font-weight: 700; font-style: italic; font-size: 0.95em; }
 .softkey {
   display: inline-block;
   padding: 0 0.4em;
@@ -147,6 +148,7 @@ main ol > li { margin-bottom: 0.8rem; }
 
 /* tips */
 .tip { background: var(--panel); border-left: 3px solid var(--g); padding: 0.6rem 1rem; margin: 1.2rem 0; border-radius: 0 6px 6px 0; }
+span.tip { display: block; }
 .tip > :first-child { margin-top: 0; }
 .tip > :last-child { margin-bottom: 0; }
 
