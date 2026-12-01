@@ -193,7 +193,7 @@ img.keymap { display: block; width: 100%; height: auto; margin: 1rem 0; }
   body { background: #fff; color: #000; }
   header.top, footer, .print-button, main > p:not(.kb-legend-wrap), main > ul, .keymap-figure { display: none; }
   main.wrap { max-width: none; padding: 0; }
-  h1 { font-size: 16pt; margin: 0 0 4mm; }
+  h1 { font-size: 15pt; margin: 0 0 2mm; }
   .kb-legend { color: #000; margin-bottom: 3mm; }
   .keyboard {
     background: #fff; border: 1.5pt solid #000; border-radius: 10pt;
@@ -203,13 +203,13 @@ img.keymap { display: block; width: 100%; height: auto; margin: 1rem 0; }
   .kb-row { gap: 2mm; }
   .kb-key {
     background: #fff !important; color: #000 !important; border: 1pt solid #000;
-    box-shadow: none; min-height: 19mm; border-radius: 4pt; padding: 1mm 0.5mm 1.2mm;
+    box-shadow: none; min-height: 22mm; border-radius: 4pt; padding: 0.8mm 0.5mm 1mm;
   }
-  .kb-fg { font-size: 8pt; }
+  .kb-fg { font-size: 15pt; line-height: 1.05; flex-wrap: wrap; justify-content: space-between; gap: 0 3pt; padding: 0 1.5mm; }
   .kb-fg .f { color: var(--f) !important; }
-  .kb-fg .g { color: var(--g) !important; }
-  .kb-cg { font-size: 11pt; color: #000; }
-  .kb-r47 { font-size: 10pt; font-weight: 700; color: #000 !important; }
+  .kb-fg .g { color: var(--g) !important; margin-left: auto; }
+  .kb-cg { font-size: 15pt; color: #000; }
+  .kb-r47 { font-size: 14pt; font-weight: 700; color: #000 !important; }
   .kb-key.kb-shift-f { border: 2.2pt solid #c9a227; }
   .kb-key.kb-shift-g { border: 2.2pt solid #c0392b; }
   .kb-key.kb-shift-f .kb-r47 { color: var(--f) !important; }
