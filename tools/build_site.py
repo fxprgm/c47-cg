@@ -17,6 +17,7 @@ Pages are Markdown files in site/pages, listed (in sections) in NAV below. Addit
   Screens, from site/shots/png (made by tools/site_shots.py from site/shots/scripts):
     ![Caption](screen:NAME)          the whole 396x224 screen
     ![Caption](screen:NAME@stack)    cropped: status, stack, menu, top (status + stack),
+                                     x (register X and a 3-row menu below it),
                                      or x0,y0,x1,y1 in pixels
   {{keyboard}} on a line of its own: the CG50 keyboard with the R47 legends.
   ::: tip ... ::: (each on its own line) around a box of Markdown; indented in a list item, one
@@ -44,6 +45,7 @@ NAV = [
         ("first-steps.md", "First steps"),
     ]),
     ("How to", [
+        ("howto-units.md", "Convert units"),
         ("howto-graph.md", "Graph a function"),
     ]),
 ]
@@ -67,7 +69,7 @@ GLYPH = {"√Ϳ": "√x", "ⅈ": "𝑖", "ⅈ⊚": "𝑖∠", "ⅇˣ": "eˣ", "�
 # Crop presets, in pixels of the 396x224 screen (C47's layout on the CG50: status bar 0-19,
 # stack lines 20-155, three softkey rows 155-223).
 CROPS = {"status": (0, 0, 396, 20), "stack": (0, 20, 396, 155), "menu": (0, 155, 396, 224),
-         "top": (0, 0, 396, 155)}
+         "top": (0, 0, 396, 155), "x": (0, 117, 396, 224)}
 
 
 def legend(s):
