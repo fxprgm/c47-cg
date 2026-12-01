@@ -154,9 +154,9 @@ def screen(name, crop, caption, out_img):
     fname = name + (("-" + crop.replace(",", "_")) if crop else "") + ".png"
     Image.open(src).crop(box).save(os.path.join(out_img, fname))
     w, h = box[2] - box[0], box[3] - box[1]
-    # inline elements (styled as blocks), so a screen stays inside its list item's paragraph
+    # at their own size (scaling by 1.5 made the pixels uneven); inline elements (styled as blocks), so a screen stays inside its list item's paragraph
     cap = f'<span class="screen-cap">{html.escape(caption)}</span>' if caption else ""
-    return (f'<span class="screen"><img src="img/{fname}" width="{w * 3 // 2}" height="{h * 3 // 2}" '
+    return (f'<span class="screen"><img src="img/{fname}" width="{w}" height="{h}" '
             f'alt="{html.escape(caption or name)}">{cap}</span>')
 
 

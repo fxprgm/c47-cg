@@ -136,7 +136,7 @@ kbd.cg.fn { background: #e8e6e0; color: #1d1f21; }
   display: block;
   max-width: 100%;
   height: auto;
-  image-rendering: pixelated;
+  image-rendering: pixelated;   /* whole-pixel scaling on 2x and 3x screens */
   border: 5px solid #22252a;
   border-radius: 6px;
   box-shadow: 0 0 0 1px var(--screen-edge);
@@ -235,23 +235,24 @@ img.keymap { display: block; width: 100%; height: auto; margin: 1rem 0; }
   header.top, footer, .sidebar, .menu-phone, .print-button, main > p:not(.kb-legend-wrap), main > ul, .keymap-figure { display: none; }
   .layout { display: block; max-width: none; padding: 0; }
   .content { max-width: none; }
-  h1 { font-size: 15pt; margin: 0 0 2mm; }
+  h1, .kb-legend, main > p.print-only { width: 120mm; margin-left: auto; margin-right: auto; }
+  h1 { font-size: 14pt; margin-top: 0; margin-bottom: 2mm; }
   .kb-legend { color: #000; margin-bottom: 3mm; }
   .keyboard {
     background: #fff; border: 1.5pt solid #000; border-radius: 10pt;
-    max-width: none; width: 100%; padding: 3mm 3mm; gap: 1.6mm; margin: 0;
+    max-width: none; width: 120mm; padding: 2.5mm 2.5mm; gap: 1.2mm; margin: 0 auto;
     break-inside: avoid;
   }
-  .kb-row { gap: 1.6mm; }
+  .kb-row { gap: 1.2mm; }
   .kb-key {
     background: #fff !important; color: #000 !important; border: 1pt solid #000;
-    box-shadow: none; min-height: 14mm; border-radius: 4pt; padding: 0.5mm 0.5mm 0.6mm;
+    box-shadow: none; min-height: 11mm; border-radius: 3pt; padding: 0.4mm 0.3mm 0.5mm;
   }
-  .kb-fg { font-size: 12.5pt; line-height: 1.05; flex-wrap: wrap; justify-content: space-between; gap: 0 3pt; padding: 0 1.5mm; }
+  .kb-fg { font-size: 8.5pt; line-height: 1.05; flex-wrap: wrap; justify-content: space-between; gap: 0 2pt; padding: 0 0.8mm; }
   .kb-fg .f { color: var(--f) !important; }
   .kb-fg .g { color: var(--g) !important; margin-left: auto; }
-  .kb-cg { font-size: 12.5pt; line-height: 1.1; color: #000; }
-  .kb-r47 { font-size: 11.5pt; line-height: 1.1; font-weight: 700; color: #000 !important; }
+  .kb-cg { font-size: 9pt; line-height: 1.1; color: #000; }
+  .kb-r47 { font-size: 8pt; line-height: 1.1; font-weight: 700; color: #000 !important; }
   .kb-key.kb-shift-f { border: 2.2pt solid #c9a227; }
   .kb-key.kb-shift-g { border: 2.2pt solid #c0392b; }
   .kb-key.kb-shift-f .kb-r47 { color: var(--f) !important; }
