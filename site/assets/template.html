@@ -8,18 +8,25 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-c47">C47</span> for the fx-CG50</a>
-    <nav>{{nav}}<a href="https://github.com/fxprgm/c47-cg">GitHub</a></nav>
-  </div>
+  <a class="brand" href="index.html"><span class="brand-c47">C47</span> for the fx-CG50</a>
+  <a class="gh" href="https://github.com/fxprgm/c47-cg">GitHub</a>
 </header>
-<main class="wrap">
+<details class="menu-phone">
+  <summary><span class="menu-icon" aria-hidden="true">☰</span> Menu <span class="menu-here">· {{current}}</span></summary>
+  <nav class="nav">{{nav}}</nav>
+</details>
+<div class="layout">
+  <aside class="sidebar"><nav class="nav">{{nav}}</nav></aside>
+  <div class="content">
+    <main>
 {{body}}
-</main>
-<footer class="wrap">
-  <p>C47 is the free calculator firmware of the <a href="https://47calc.com">C47 team</a>, made for
-  SwissMicros' R47 and DM42; <a href="https://github.com/fxprgm/c47-cg">c47-cg</a> is its port to
-  the Casio fx-CG50. Both GPL-3.0. Not affiliated with SwissMicros or Casio.</p>
-</footer>
+    </main>
+    <footer>
+      <p>C47 is the free calculator firmware of the <a href="https://47calc.com">C47 team</a>, made for
+      SwissMicros' R47 and DM42; <a href="https://github.com/fxprgm/c47-cg">c47-cg</a> is its port to
+      the Casio fx-CG50. Both GPL-3.0. Not affiliated with SwissMicros or Casio.</p>
+    </footer>
+  </div>
+</div>
 </body>
 </html>

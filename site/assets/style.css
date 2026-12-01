@@ -38,7 +38,6 @@ body {
   color: var(--fg);
   font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
 a { color: var(--link); }
 h1 { font-size: 2rem; line-height: 1.2; margin: 1.6rem 0 0.6rem; letter-spacing: -0.01em; }
 h2 { font-size: 1.35rem; margin: 2.2rem 0 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
@@ -48,15 +47,55 @@ code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
 table { border-collapse: collapse; margin: 1rem 0; }
 th, td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.8rem 0.35rem 0; text-align: left; vertical-align: top; }
 
-/* header and footer */
-header.top { border-bottom: 1px solid var(--line); background: var(--panel); }
-header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1.2rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+/* header, sidebar menu, footer */
+header.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.7rem 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+}
 .brand { font-weight: 650; color: var(--fg); text-decoration: none; }
 .brand-c47 { background: var(--fg); color: var(--bg); padding: 0.05em 0.35em; border-radius: 4px; margin-right: 0.2em; }
-nav a { margin-left: 1rem; text-decoration: none; color: var(--muted); }
-nav a:first-child { margin-left: 0; }
-nav a.current, nav a:hover { color: var(--fg); }
+header.top .gh { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+header.top .gh:hover { color: var(--fg); }
+
+.layout {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px;
+  max-width: 1160px; margin: 0 auto; padding: 0 20px;
+}
+.content { max-width: 780px; min-width: 0; }
+.sidebar { padding-top: 1.6rem; }
+.sidebar .nav { position: sticky; top: 1.2rem; }
+.nav-section {
+  margin: 1.2rem 0 0.35rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.nav-section:first-child { margin-top: 0; }
+.nav ul { list-style: none; margin: 0; padding: 0; }
+.nav li { margin: 0; }
+.nav li a {
+  display: block; padding: 0.32rem 0.7rem; margin-left: -0.7rem; border-radius: 6px;
+  color: var(--fg); text-decoration: none; font-size: 0.95rem; line-height: 1.35;
+}
+.nav li a:hover { background: var(--panel); }
+.nav li a.current { background: var(--panel); font-weight: 650; box-shadow: inset 3px 0 0 var(--f); }
+
+.menu-phone { display: none; }
+
 footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+
+/* phones and narrow windows: the menu folds into a button at the top */
+@media (max-width: 860px) {
+  .layout { display: block; padding: 0 16px; }
+  .sidebar { display: none; }
+  header.top { padding: 0.6rem 16px; }
+  .menu-phone { display: block; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .menu-phone > summary {
+    list-style: none; cursor: pointer; padding: 0.6rem 16px; font-weight: 600;
+  }
+  .menu-phone > summary::-webkit-details-marker { display: none; }
+  .menu-phone .menu-here { color: var(--muted); font-weight: 400; }
+  .menu-phone[open] > summary { border-bottom: 1px solid var(--line); }
+  .menu-phone .nav { padding: 0.6rem 16px 1rem 26px; }
+}
 
 /* keys in the text: the CG50 key to press, then the R47 name */
 .press { white-space: nowrap; }
@@ -191,8 +230,9 @@ img.keymap { display: block; width: 100%; height: auto; margin: 1rem 0; }
   :root { --fg: #000; --muted: #333; --f: #b35900; --g: #0b5fa0; }
   html { font-size: 11pt; }
   body { background: #fff; color: #000; }
-  header.top, footer, .print-button, main > p:not(.kb-legend-wrap), main > ul, .keymap-figure { display: none; }
-  main.wrap { max-width: none; padding: 0; }
+  header.top, footer, .sidebar, .menu-phone, .print-button, main > p:not(.kb-legend-wrap), main > ul, .keymap-figure { display: none; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .content { max-width: none; }
   h1 { font-size: 15pt; margin: 0 0 2mm; }
   .kb-legend { color: #000; margin-bottom: 3mm; }
   .keyboard {

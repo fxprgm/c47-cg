@@ -4,7 +4,7 @@
     pip install -r site/requirements.txt
     python3 tools/build_site.py            # -> build/site/index.html, ...
 
-Pages are Markdown files in site/pages, in the order of NAV below. Additions:
+Pages are Markdown files in site/pages, listed (in sections) in NAV below. Additions:
 
   Keys, written by their R47 meaning and shown as the CG50 key to press (with the R47 name):
     [[ENTER]]        an R47 key by its legend            -> EXE  (ENTER)
@@ -35,12 +35,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 OUT = os.path.join(ROOT, "build", "site")
 
-# page file (site/pages) -> title in the navigation
+# The navigation: sections of (page file in site/pages, title in the menu), in reading order.
 NAV = [
-    ("index.md", "Home"),
-    ("keyboard.md", "Keyboard"),
-    ("first-steps.md", "First steps"),
+    ("Getting started", [
+        ("index.md", "Home"),
+        ("keyboard.md", "The keyboard"),
+        ("first-steps.md", "First steps"),
+    ]),
+    ("How to", [
+    ]),
 ]
+PAGES = [p for _, pages in NAV for p in pages]
 
 # The CG50 key for each R47 key position (1..37, row by row; src/plat_gint.c's keymap).
 CG_OF_POSITION = {
@@ -213,22 +218,29 @@ def main():
     os.makedirs(out_img)
     shutil.copyfile(os.path.join(SITE, "assets", "style.css"), os.path.join(OUT, "style.css"))
     template = open(os.path.join(SITE, "assets", "template.html"), encoding="utf-8").read()
-    for fname, title in NAV:
+    for fname, title in PAGES:
         text = open(os.path.join(SITE, "pages", fname), encoding="utf-8").read()
         body = page(text, out_img)
-        nav = "".join(
-            f'<a href="{f[:-3]}.html"{" class=current" if f == fname else ""}>{html.escape(t)}</a>'
-            for f, t in NAV)
+        nav = []
+        for section, pages in NAV:
+            if not pages:
+                continue
+            nav.append(f'<p class="nav-section">{html.escape(section)}</p><ul>')
+            for f, t in pages:
+                cur = ' class="current" aria-current="page"' if f == fname else ""
+                nav.append(f'<li><a href="{f[:-3]}.html"{cur}>{html.escape(t)}</a></li>')
+            nav.append("</ul>")
         h1 = re.search(r"^# (.+)$", text, re.M)
         doc = (template.replace("{{title}}", html.escape(h1.group(1) if h1 else title))
-               .replace("{{nav}}", nav).replace("{{body}}", body))
+               .replace("{{nav}}", "".join(nav)).replace("{{current}}", html.escape(title))
+               .replace("{{body}}", body))
         with open(os.path.join(OUT, fname[:-3] + ".html"), "w", encoding="utf-8") as f:
             f.write(doc)
     # the R47 and CG50 keyboards side by side (tools/keymap_figure.py), for the keyboard page
     import subprocess
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "keymap_figure.py"),
                     os.path.join(out_img, "keymap.svg")], check=True, stdout=subprocess.DEVNULL)
-    print(f"built {len(NAV)} pages in {OUT}")
+    print(f"built {len(PAGES)} pages in {OUT}")
 
 
 if __name__ == "__main__":
