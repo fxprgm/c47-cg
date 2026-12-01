@@ -134,7 +134,8 @@ kbd.cg.fn { background: #e8e6e0; color: #1d1f21; }
 .screen { display: block; margin: 0.8rem 0 1.2rem; }
 .screen img {
   display: block;
-  max-width: 100%;
+  box-sizing: content-box;      /* the frame outside the image: border-box squeezed 396 px into 386 */
+  max-width: calc(100% - 10px);
   height: auto;
   image-rendering: pixelated;   /* whole-pixel scaling on 2x and 3x screens */
   border: 5px solid #22252a;
