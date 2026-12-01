@@ -45,6 +45,8 @@ NAV = [
         ("first-steps.md", "First steps"),
     ]),
     ("How to", [
+        ("howto-decimals.md", "Choose the decimals"),
+        ("howto-store.md", "Store and recall values"),
         ("howto-units.md", "Convert units"),
         ("howto-graph.md", "Graph a function"),
     ]),

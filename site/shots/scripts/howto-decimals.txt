@@ -1,0 +1,42 @@
+# Screens of the how-to "Decimals and display modes" (site/pages/howto-decimals.md).
+wait 2000
+key EXIT
+wait 300
+# 2 sqrt: all the digits
+key 2 SQRT
+wait 300
+shot hd-sqrt
+# f CHS: DISP; ALL is on
+key SHIFT_F CHS
+wait 300
+shot hd-disp
+# F1 = FIX asks for the number of decimals
+key F1
+wait 300
+shot hd-fix-prompt
+key 0 4
+wait 300
+shot hd-fix4
+key F1 0 2
+wait 300
+shot hd-fix2
+# a big decimal number in SCI and ENG
+key 1 2 3 4 5 6 DOT 7 8 9
+wait 200
+key F2 0 3
+wait 300
+shot hd-sci3
+key F3 0 3
+wait 300
+shot hd-eng3
+# an integer (no decimal point) is shown whole in any mode
+key 1 2 3 4 5 6 7 8 F2 0 3
+wait 300
+shot hd-int
+# back: ALL 03
+key F6 0 3
+wait 300
+shot hd-all
+key EXIT
+wait 300
+shot hd-done

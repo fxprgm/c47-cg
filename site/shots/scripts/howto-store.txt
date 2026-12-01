@@ -1,0 +1,62 @@
+# Screens of the how-to "Store and recall values" (site/pages/howto-store.md).
+wait 2000
+key EXIT
+wait 300
+# 42.5 STO 01
+key 4 2 DOT 5
+wait 200
+key STO
+wait 300
+shot hs-sto
+key 0 1
+wait 300
+shot hs-sto01
+# other work, then RCL 01
+key 1 0 0 ENTER 3 DIV
+wait 300
+shot hs-work
+key RCL
+wait 300
+shot hs-rcl
+key 0 1
+wait 300
+shot hs-rcl01
+# 5 STO + 01: R01 = 47.5
+key 5 STO ADD
+wait 300
+shot hs-stoplus
+key 0 1
+wait 300
+shot hs-stoplus01
+# f 0 = VIEW 01: shows R01 without touching the stack
+key SHIFT_F 0
+wait 300
+shot hs-view
+key 0 1
+wait 300
+shot hs-view01
+key EXIT
+wait 300
+# 2 STO x 01: R01 = 95
+key 2 STO MUL 0 1
+wait 300
+shot hs-stomul
+key SHIFT_F 0 0 1
+wait 300
+shot hs-view95
+key EXIT
+wait 300
+# g <- (CLR), f F6 = CLREGS; then VIEW 01: 0
+key SHIFT_G BSP
+wait 300
+shot hs-clr
+key SHIFT_F F6
+wait 300
+shot hs-clregs
+# F2 = YES
+key F2
+wait 300
+shot hs-cleared
+key SHIFT_F 0 0 1
+wait 300
+shot hs-view0

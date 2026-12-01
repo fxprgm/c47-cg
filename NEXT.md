@@ -32,6 +32,12 @@ is done or found. Newest decisions at the top of each section.
   something broke), and the user gets its report. The push of UPSTREAM makes GitHub build
   and publish the release (.github/workflows/release.yml).
   By hand: CLAUDE.md "Syncing with upstream C47".
+- **Country settings and the stack**: after DISP's EUROP (decimal comma), X shows 1 234,5 but a
+  number pushed up to Y still shows 1 234.5, and the stack typed before keeps its points even
+  after leaving the menu (PC build, C47 3a53f7e1). The layout patch doesn't touch this; check
+  in C47's own simulator and report upstream if it is theirs. Then a how-to on it.
+- **More how-tos**: angles (DEG/RAD, the TRG menu), statistics, the solver, a first program,
+  complex numbers, saving and loading.
 - **SNAP** (screenshots): `create_screenshot` in `src/dmcp_sys.c` saves nothing; write a 1-bit
   BMP of the 396x224 view to `\C47\SCREENS` as the R47 does.
 - **Battery** in the status bar: `get_vbat` returns a fixed 3.3 V; read the CG50's battery
@@ -53,7 +59,8 @@ is done or found. Newest decisions at the top of each section.
   big-endian ppc (91,045 tests, the same 1,871 width failures on both CPUs) and the emulator
   (start, keys, MENU and back, save, load) all pass.
 - 2026-12-01: website: the menu on the left (sections; a Menu drop-down on phones); the
-  first how-tos, "Convert units" (the CONV menu) and "Graph a function" (the equation editor, its letters on the CG50, the
+  first how-tos, "Choose the decimals", "Store and recall values", "Convert units" and
+  "Graph a function" (the equation editor, its letters on the CG50, the
   window, the plot menu); the keyboard print down to two thirds of a page (A4 or Letter).
 - 2026-12-01: keyboard page: a print version (light keys, one A4 page, large f/g legends and
   labels, a Print button), the R47 names larger, and the R47/CG50 side-by-side figure (tools/keymap_figure.py) below.
