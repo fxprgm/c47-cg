@@ -1,0 +1,52 @@
+# Screens of the tutorial "First steps" (site/pages/first-steps.md).
+wait 2000
+shot fs-start
+# EXIT: the start message goes, the empty stack
+key EXIT
+wait 300
+shot fs-empty
+# 2 ENTER 3 +
+key 2
+wait 200
+shot fs-2
+key ENTER
+wait 200
+shot fs-2-enter
+key 3
+wait 200
+shot fs-3
+key ADD
+wait 300
+shot fs-5
+# (4 + 6) x 7: 4 ENTER 6 + 7 x
+key 4 ENTER 6 ADD 7 MUL
+wait 300
+shot fs-chain
+# 5 f x!  = 120
+key 5 SHIFT_F INV
+wait 300
+shot fs-fact
+# typing mistakes: 1 2 3 then <- deletes the 3
+key 1 2 3
+wait 200
+shot fs-typing
+key BSP
+wait 300
+shot fs-bsp
+key ENTER
+wait 200
+# f CHS: the DISP menu, three rows of softkeys
+key SHIFT_F CHS
+wait 300
+shot fs-menu-disp
+key EXIT
+wait 300
+# g <-: the CLR menu; F6 = CLSTK clears the stack
+key SHIFT_G BSP
+wait 300
+shot fs-menu-clr
+key F6
+wait 300
+key EXIT
+wait 300
+shot fs-cleared

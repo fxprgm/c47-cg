@@ -19,6 +19,10 @@ is done or found. Newest decisions at the top of each section.
 
 ## To do
 
+- **The website**: more tutorials (complex numbers, the solver, graphs, programs, saving and
+  loading files, units and constants, statistics), each with its key script; the user wants
+  CG50 keys next to the R47's, screens whole or cropped.
+
 - **Upstream sync**: a scheduled cloud task checks every second day at 02:23 UTC whether C47's
   master moved; only then does it sync, test and push (or leave a `sync-<date>` branch if
   something broke), and the user gets its report. The push of UPSTREAM makes GitHub build
@@ -38,12 +42,14 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-01: the website (site/, tools/build_site.py, tools/site_shots.py, pages workflow):
+  home, the keyboard map (CG50 keys with the R47 keys and their f/g functions, from
+  C47's RefDB47 keyboard table via fxprgm/c47-manual), "First steps".
 - 2026-11-29: synced with C47 upstream 55ad111a (17 commits: XFN's XSD and XSHOW, buffer bounds
   in figlabel and the GTK file paths, an AIM input fix, KEYS.R, DMCP5 3.58); the three patches
   applied unchanged. PC build, key and layout scripts, big-endian ppc (91,043 tests now, the same
   1,871 width failures on both CPUs) and the emulator (start, keys, save, load, MENU and back)
   all pass.
-
 - 2026-11-27: README: "complete C47 firmware" up front, "Not done yet" became "Limitations"
   (a Reddit reader took the old wording to mean the port was half done).
 - 2026-11-27: synced with C47 upstream cf13596e (21 commits: restore and export hardening,

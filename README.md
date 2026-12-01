@@ -10,6 +10,8 @@ states, programs and data saved and loaded from the I/O menu. The releases are m
 pre-release (0.x) while it gets tried on more calculators, and follow upstream C47 closely
 (see Installing).
 
+**The website, with the keyboard map and tutorials: https://fxprgm.github.io/c47-cg/**
+
 ## Screenshots
 
 On the CG50's own OS (3.60, in an emulator), with C47's own fonts:

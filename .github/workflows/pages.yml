@@ -1,0 +1,40 @@
+# Builds the website (site/, tools/build_site.py) and publishes it on GitHub Pages:
+#   https://fxprgm.github.io/c47-cg/
+# On every push to main that touches the site, and when run by hand. The screens are committed
+# (site/shots/png, made by tools/site_shots.py), so no calculator build is needed here.
+# Needs, once: Settings, Pages, Build and deployment, Source: GitHub Actions.
+name: pages
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "tools/build_site.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r site/requirements.txt
+      - run: python tools/build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

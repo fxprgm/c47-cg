@@ -58,6 +58,17 @@ after pushing. Versions: the workflow takes the higher of the last tag + 1 (last
 the version in CMakeLists.txt, so for new features raise CMakeLists.txt to the next middle
 number (0.2.0) before releasing.
 
+## The website
+
+`site/` is the website (https://fxprgm.github.io/c47-cg/): Markdown pages in `site/pages`
+(listed in NAV in `tools/build_site.py`, whose docstring has the markup: keys written by
+their R47 legend and shown as the CG50 key, screens, crops, the keyboard map, tips). Screens
+come from key scripts in `site/shots/scripts`, run on the PC build by `tools/site_shots.py`
+(never edited by hand; rerun after a C47 update and look at what changed). Build it with
+`pip install -r site/requirements.txt` and `python3 tools/build_site.py` (into `build/site`);
+`.github/workflows/pages.yml` publishes it on every push to the site. Every claim in a
+tutorial comes from a screen of its key script, not from memory or the manual.
+
 ## The emulator
 
 The add-in is run in the fx-CG50 emulator of hexbinoct/casio-cg50 (`emu_go/c47_probe_test.go`,
