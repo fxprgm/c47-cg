@@ -9,8 +9,8 @@ clearing things. Each screen is what the CG50 shows after the keys of that step.
 
    ![](screen:fs-start)
 
-2. Press [[EXIT]]. The first time, C47 tells you it found no saved state ("No backup data
-   found"); from then on it starts where you left it.
+2. Press [[EXIT]]. The first time, C47 tells you it found no saved state ("Cannot read
+   file"); from then on it starts where you left it.
 
    ![](screen:fs-empty)
 

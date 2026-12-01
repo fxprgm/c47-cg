@@ -19,6 +19,10 @@ is done or found. Newest decisions at the top of each section.
 
 ## To do
 
+- **test_bigendian.py's control variants** (be-noswap, be-litend) now each hang in chunk 07 until
+  the 3,600 s per-chunk timeout, so the default run takes over two hours; the real comparison is
+  `-v le,be` (5 minutes). Lower the controls' timeout or make le,be the default.
+
 - **The website**: more tutorials (complex numbers, the solver, graphs, programs, saving and
   loading files, units and constants, statistics), each with its key script; the user wants
   CG50 keys next to the R47's, screens whole or cropped.
@@ -42,6 +46,12 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-01: synced with C47 upstream 3a53f7e1 (55 commits, mostly manual fonts and glyphs;
+  READP and DELP programmable, IMPORTr in programs, a bounded UTF-8 encode, SHOW and UNDO
+  status-bar fixes; error 35 now reads "Cannot read file", so the first-steps page and its
+  screens changed); the three patches applied unchanged. PC build, key and layout scripts,
+  big-endian ppc (91,045 tests, the same 1,871 width failures on both CPUs) and the emulator
+  (start, keys, MENU and back, save, load) all pass.
 - 2026-12-01: website: the menu on the left (sections; a Menu drop-down on phones); the
   first how-tos, "Convert units" (the CONV menu) and "Graph a function" (the equation editor, its letters on the CG50, the
   window, the plot menu); the keyboard print down to two thirds of a page (A4 or Letter).
