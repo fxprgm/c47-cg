@@ -52,6 +52,11 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-03: synced with C47 upstream d03cdbc5 (1 commit: XEQ assigned to a key in user
+  mode stays alpha instead of losing its function); the three patches applied unchanged. PC
+  build, key and layout scripts, big-endian ppc (91,045 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU and
+  back, load) all pass.
+
 - 2026-12-01: synced with C47 upstream 3a53f7e1 (55 commits, mostly manual fonts and glyphs;
   READP and DELP programmable, IMPORTr in programs, a bounded UTF-8 encode, SHOW and UNDO
   status-bar fixes; error 35 now reads "Cannot read file", so the first-steps page and its
