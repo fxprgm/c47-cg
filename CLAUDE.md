@@ -27,7 +27,9 @@ a prebuilt archive of the CG50 toolchain (fxSDK 2.11, gint 2.11, GCC 14.1; 40 MB
 (add_repo, read access), clone it next to this repo as `../cg-toolchain`, then
 `python3 tools/setup_env.py`: apt packages, xlsxio, and the toolchain unpacked into
 `~/.local`, in a few minutes. A build with it is identical to one with a toolchain built from
-source.
+source. Its gint is 2.11.0 + upstream commit 2700096 (the display of new fx-CG50s, issue #2):
+setup_env.py adds that commit to a gint that lacks it (one built from source, or an older
+archive).
 
 Without that repo (or to update the toolchain): build it with GiteaPC, over an hour, mostly
 fetching from Planet Casio's forge, which sometimes answers 503 (retry):

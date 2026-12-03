@@ -5,6 +5,8 @@ is done or found. Newest decisions at the top of each section.
 
 ## Waiting on the user
 
+- **Issue #2 (dark screen on new fx-CG50s, OS 3.81)**: v0.1.7 is built with the fix (below); the
+  user answers the reporter once it is out. Nobody has tried it on such a unit yet.
 - **Try the latest build on the real calculator**: start, keys, speed of heavy work (solver,
   integration, big factorials), MENU and back, SHIFT+AC/ON off and on, manual save/load
   (I/O menu: g then 0, SAVEST / LOADST).
@@ -52,6 +54,15 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- **2026-12-03: gint's new-display fix (issue #2).** fx-CG50s sold with OS 3.81 (diagnostic DateA
+  2025.0304.1404) have a new display controller; on them gint 2.11.0's r61524 driver set the
+  window with the old registers and the add-in showed a dark screen. gint fixed it on its dev
+  branch, commit 2700096 (`r61524_start_frame` reads register 0xDA and, for 50 or 82, sets the
+  window with 0x2A/0x2B/0x2C); we use gint 2.11.0 + that commit only. fxprgm/cg-toolchain's
+  archive was rebuilt so (its workflow patch-gint.yml), and `tools/setup_env.py` rebuilds gint
+  with it whenever the installed one lacks it (the release workflow's cached toolchain, until
+  CG_TOOLCHAIN_TOKEN works). In the emulator (old panel: register 0xDA reads 0) the add-in reads
+  the ID once and draws as before. v0.1.6 (the 12-03 upstream sync) was built before this.
 - 2026-12-03: synced with C47 upstream d03cdbc5 (1 commit: XEQ assigned to a key in user
   mode stays alpha instead of losing its function); the three patches applied unchanged. PC
   build, key and layout scripts, big-endian ppc (91,045 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU and
