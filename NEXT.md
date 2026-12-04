@@ -68,7 +68,9 @@ is done or found. Newest decisions at the top of each section.
   second, which first finishes that resume) in the OS's world before gint's menu call. In the
   emulator (hexbinoct/casio-cg50 `TestC47Suspend`, RECON_NOTES cont.28-29): after 70 minutes off,
   MENU stays in the main menu, EXE on C47 comes back with its stack, MENU works again; the old
-  build bounces back, on 3.60 and on the 3.80.1 stand-in. 5 minutes off, MENU and back, off and
+  build bounces back, on 3.60, on the 3.80.1 stand-in and on **OS 3.81** (the reporter's OS,
+  fxprgm/cg-flashfile `casio/cg50/os_3.81/`; syscall 0x1834 has the same code there and clears
+  the same flag). 5 minutes off, MENU and back, off and
   on, relaunch: unchanged. Not checked on the 3.80.0 stand-in: there the OS stops at C47's launch
   with or without the fix (its app table holds a bad name pointer for C47's slot, the 36th icon
   of that dump; the 35th launches). Draft for gint: `docs/gint-osmenu-report.md`.
