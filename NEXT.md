@@ -7,11 +7,9 @@ is done or found. Newest decisions at the top of each section.
 
 - **Issue #2 (dark screen on new fx-CG50s, OS 3.81)**: v0.1.7 is built with the fix (below); the
   user answers the reporter once it is out. Nobody has tried it on such a unit yet.
-- **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: fixed on branch
-  `claude/c47-cg-issue-3-agy7o1` (below). To do: merge to main, run the release workflow by
-  hand (Actions, release, Run workflow), answer the reporter and ask them to try it after more
-  than an hour off. If the user wants: send `docs/gint-osmenu-report.md` to gint (every gint
-  add-in has the bug).
+- **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: fixed in v0.1.8 (below).
+  The user answers the reporter and asks them to try it after more than an hour off. If the
+  user wants: send `docs/gint-osmenu-report.md` to gint (every gint add-in has the bug).
 - **Try the latest build on the real calculator**: start, keys, speed of heavy work (solver,
   integration, big factorials), MENU and back, SHIFT+AC/ON off and on, manual save/load
   (I/O menu: g then 0, SAVEST / LOADST).
@@ -59,7 +57,7 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
-- **2026-12-04: issue #3 fixed (MENU flashed the main menu and came back to C47 after more than
+- **2026-12-04: issue #3 fixed, v0.1.8 (MENU flashed the main menu and came back to C47 after more than
   an hour off).** After 60 minutes off the OS goes into a deep standby (R-standby); waking from
   it, it restarts itself (C47 starts afresh, "Backup restored") and sets a resume flag
   (0xFD8018D8, the same on 3.60 and 3.80) that only its own key wait clears; while it is set the
