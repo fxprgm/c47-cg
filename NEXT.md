@@ -21,6 +21,18 @@ is done or found. Newest decisions at the top of each section.
 
 ## To do
 
+- **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: reproduced in the emulator
+  (OS 3.60) and the cause found, not fixed yet. After an hour off the OS goes into a deep standby
+  (R-standby); waking from it, it restarts itself (C47 starts afresh, "Backup restored") and
+  leaves a resume flag set (0xFD8018D8 on 3.60) that only the OS's own key wait clears. gint
+  never runs it, so every MENU through `gint_osmenu()` relaunches the running app and comes
+  straight back. Fix to try in `plat_os_menu` (`src/plat_gint.c`): let the OS run its key wait
+  once before the menu (gint's old osmenu way, `__PutKeyCode` MENU on a timer + `__GetKeyWait`;
+  or syscall 0x1834), not a write to the OS's private address. All addresses, the emulator fixes
+  that made it reproducible and the probe (`emu_go/c47_suspend_probe_test.go`, `TestC47Suspend`,
+  ~15 s for 70 minutes off) are in hexbinoct/casio-cg50 RECON_NOTES.md, cont.28. Then check the
+  3.80 stand-ins (fxprgm/cg-flashfile) and answer the reporter.
+
 - **test_bigendian.py's control variants** (be-noswap, be-litend) now each hang in chunk 07 until
   the 3,600 s per-chunk timeout, so the default run takes over two hours; the real comparison is
   `-v le,be` (5 minutes). Lower the controls' timeout or make le,be the default.
