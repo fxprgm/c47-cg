@@ -173,8 +173,33 @@ void plat_wait(uint32_t ms) {
 }
 
 
+// Syscall 0x1834: the OS's short wait for a key (at most half a second, on an RTC tick), the
+// first thing its own key wait (GetKeyWait, syscall 0x12BF) does on every pass. Before waiting
+// it finishes the OS's resume from deep standby: after an hour off, the OS restarts itself and
+// leaves a flag set until this runs; while it is set, the main menu relaunches the running
+// add-in instead of showing itself (issue #3: MENU flashed the menu and came back to C47).
+// gint never runs the OS's key wait, so we run it once before each trip to the main menu.
+void os_keywait_step(void);
+__asm__(
+  ".text\n"
+  ".align 2\n"
+  "_os_keywait_step:\n"
+  "  mov.l 1f, r2\n"
+  "  mov.l 2f, r0\n"
+  "  jmp @r2\n"
+  "  nop\n"
+  ".align 2\n"
+  "1: .long 0x80020070\n"
+  "2: .long 0x1834\n");
+
+static void osMenuNative(void) {
+  os_keywait_step();
+  gint_osmenu_native();
+}
+
+
 void plat_os_menu(void) {
-  gint_osmenu();
+  gint_world_switch(GINT_CALL(osMenuNative));
   pressSent = false;
   clearevents();
 }

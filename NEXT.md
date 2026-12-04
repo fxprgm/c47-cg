@@ -7,6 +7,11 @@ is done or found. Newest decisions at the top of each section.
 
 - **Issue #2 (dark screen on new fx-CG50s, OS 3.81)**: v0.1.7 is built with the fix (below); the
   user answers the reporter once it is out. Nobody has tried it on such a unit yet.
+- **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: fixed on branch
+  `claude/c47-cg-issue-3-agy7o1` (below). To do: merge to main, run the release workflow by
+  hand (Actions, release, Run workflow), answer the reporter and ask them to try it after more
+  than an hour off. If the user wants: send `docs/gint-osmenu-report.md` to gint (every gint
+  add-in has the bug).
 - **Try the latest build on the real calculator**: start, keys, speed of heavy work (solver,
   integration, big factorials), MENU and back, SHIFT+AC/ON off and on, manual save/load
   (I/O menu: g then 0, SAVEST / LOADST).
@@ -20,18 +25,6 @@ is done or found. Newest decisions at the top of each section.
   `Vhex-Kernel-Core/fxlibc`): draft in `docs/fxlibc-strchr-report.md`.
 
 ## To do
-
-- **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: reproduced in the emulator
-  (OS 3.60) and the cause found, not fixed yet. After an hour off the OS goes into a deep standby
-  (R-standby); waking from it, it restarts itself (C47 starts afresh, "Backup restored") and
-  leaves a resume flag set (0xFD8018D8 on 3.60) that only the OS's own key wait clears. gint
-  never runs it, so every MENU through `gint_osmenu()` relaunches the running app and comes
-  straight back. Fix to try in `plat_os_menu` (`src/plat_gint.c`): let the OS run its key wait
-  once before the menu (gint's old osmenu way, `__PutKeyCode` MENU on a timer + `__GetKeyWait`;
-  or syscall 0x1834), not a write to the OS's private address. All addresses, the emulator fixes
-  that made it reproducible and the probe (`emu_go/c47_suspend_probe_test.go`, `TestC47Suspend`,
-  ~15 s for 70 minutes off) are in hexbinoct/casio-cg50 RECON_NOTES.md, cont.28. Then check the
-  3.80 stand-ins (fxprgm/cg-flashfile) and answer the reporter.
 
 - **test_bigendian.py's control variants** (be-noswap, be-litend) now each hang in chunk 07 until
   the 3,600 s per-chunk timeout, so the default run takes over two hours; the real comparison is
@@ -66,6 +59,19 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- **2026-12-04: issue #3 fixed (MENU flashed the main menu and came back to C47 after more than
+  an hour off).** After 60 minutes off the OS goes into a deep standby (R-standby); waking from
+  it, it restarts itself (C47 starts afresh, "Backup restored") and sets a resume flag
+  (0xFD8018D8, the same on 3.60 and 3.80) that only its own key wait clears; while it is set the
+  main menu relaunches the running add-in instead of showing itself. gint never runs the OS's
+  key wait, so `plat_os_menu` now calls syscall 0x1834 (the OS's short key wait, at most half a
+  second, which first finishes that resume) in the OS's world before gint's menu call. In the
+  emulator (hexbinoct/casio-cg50 `TestC47Suspend`, RECON_NOTES cont.28-29): after 70 minutes off,
+  MENU stays in the main menu, EXE on C47 comes back with its stack, MENU works again; the old
+  build bounces back, on 3.60 and on the 3.80.1 stand-in. 5 minutes off, MENU and back, off and
+  on, relaunch: unchanged. Not checked on the 3.80.0 stand-in: there the OS stops at C47's launch
+  with or without the fix (its app table holds a bad name pointer for C47's slot, the 36th icon
+  of that dump; the 35th launches). Draft for gint: `docs/gint-osmenu-report.md`.
 - **2026-12-03: gint's new-display fix (issue #2).** fx-CG50s sold with OS 3.81 (diagnostic DateA
   2025.0304.1404) have a new display controller; on them gint 2.11.0's r61524 driver set the
   window with the old registers and the add-in showed a dark screen. gint fixed it on its dev
