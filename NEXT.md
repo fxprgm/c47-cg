@@ -57,6 +57,7 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-05: synced with C47 upstream 397f53ac (3 commits, all documentation: redline utilities, longtable caption note, application notes list); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,045 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, load, MENU and back) all pass.
 - **2026-12-04: issue #3 fixed, v0.1.8 (MENU flashed the main menu and came back to C47 after more than
   an hour off).** After 60 minutes off the OS goes into a deep standby (R-standby); waking from
   it, it restarts itself (C47 starts afresh, "Backup restored") and sets a resume flag
