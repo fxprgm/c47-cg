@@ -33,7 +33,7 @@
 
 #define SRC_ROWS 240                   // C47's lcd buffer (DMCP's 400x240)
 
-static uint16_t frame[VIEW_W * VIEW_H];
+static uint16_t frame[VIEW_W * VIEW_H] __attribute__((aligned(4)));   // view.c stores words
 static uint32_t now = 0;               // simulated ms
 static FILE *script;
 static const char *filesRoot = "host_files";

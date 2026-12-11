@@ -44,6 +44,11 @@ static void showRow(int row, const uint8_t *data) {
   if(row < 0 || row >= LCD_Y) {
     return;
   }
+  // C47 rewrites whole areas of the screen on every key (a digit marks ~220 of the 224 rows);
+  // only a row that is different on the glass needs converting and sending again
+  if(memcmp(shown[row], data, LCD_LINE_SIZE) == 0) {
+    return;
+  }
   memcpy(shown[row], data, LCD_LINE_SIZE);
   plat_row_changed(row);
 }

@@ -10,6 +10,9 @@ is done or found. Newest decisions at the top of each section.
 - **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: fixed in v0.1.8 (below).
   The user answers the reporter and asks them to try it after more than an hour off. If the
   user wants: send `docs/gint-osmenu-report.md` to gint (every gint add-in has the bug).
+- **Faster screen updates (branch claude/friendly-wright-vvrx0h, not merged or released)**:
+  merge, release by hand, then try it on the calculator: digits, EXE, menus and graphs should
+  feel quicker, and the screen must stay right after saving/loading files and MENU and back.
 - **Try the latest build on the real calculator**: start, keys, speed of heavy work (solver,
   integration, big factorials), MENU and back, SHIFT+AC/ON off and on, manual save/load
   (I/O menu: g then 0, SAVEST / LOADST).
@@ -56,6 +59,19 @@ is done or found. Newest decisions at the top of each section.
   simulator proof, commit history).
 
 ## Done (newest first)
+
+- 2026-12-11: **screen updates about twice as cheap.** A digit key cost 1.65 M instructions,
+  most of it in `plat_flush` turning ~220 rows of C47's 1-bit screen into RGB565, ~19
+  instructions a pixel, although C47 had changed only a few of them. Now `showRow` marks a
+  row only when its bits differ from what is shown, and `plat_flush` converts 4 pixels per
+  table lookup with 32-bit stores: a digit key is 0.8 M instructions. Found while checking
+  it: during a file call (gint's world switch) the OS may draw its busy indicator straight
+  on the display (top right), which the old full redraws hid; the view is now redrawn in
+  full after every file call. Checked: the 106 screenshots of the key scripts are identical;
+  in the emulator (hexbinoct/casio-cg50 `TestC47Speed`, `TestC47`, `TestC47Suspend`) the
+  display matches the VRAM after every update and every frame (graph tutorial, MENU and back,
+  70 minutes off, relaunch) is identical to the old build's. What is left of a digit key is
+  mostly `bitblt24` (41%), which C47 calls for single pixels.
 
 - 2026-12-11: synced with C47 upstream 0c6bf0c4 (5 commits: %HPR, %AER and %MG financial functions from FIN-12C; KEYSET no longer overwrites shift keys; ASN refresh and long top-row label spacing in the GTK simulator); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,092 tests now, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU and back, load) all pass.
 - 2026-12-09: synced with C47 upstream 4427c5c2 (12 commits: the solver and the equation editor report a syntax error in a formula, on ENTER too; implied multiplication with parentheses, (x+y)(a+b) and 2(x+y); manual and pgemu changes); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,050 tests now, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU and back, load) all pass.

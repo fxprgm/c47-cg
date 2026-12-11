@@ -278,19 +278,28 @@ static int os_list(const char *path, char (*names)[PLAT_NAME_MAX], int max) {
   return n;
 }
 
-int plat_fs_list(const char *path, char (*names)[PLAT_NAME_MAX], int max) {
-  return gint_world_switch(GINT_CALL(os_list, path, (void *)names, max));
+// While the OS has the machine for a file call it may draw straight on the display (its busy
+// indicator, top right, during longer file work), so the whole view is sent again at the next
+// flush: plat_flush otherwise sends only the rows C47 changed.
+static int inOS(gint_call_t call) {
+  int r = gint_world_switch(call);
+  view_all_changed();
+  return r;
 }
 
-int plat_fs_open(const char *path, int flags) { return gint_world_switch(GINT_CALL(os_open, path, flags)); }
-int plat_fs_read(int fd, void *buf, int n) { return gint_world_switch(GINT_CALL(os_read, fd, buf, n)); }
-int plat_fs_write(int fd, const void *buf, int n) { return gint_world_switch(GINT_CALL(os_write, fd, (void *)buf, n)); }
-int plat_fs_seek(int fd, int offset, int whence) { return gint_world_switch(GINT_CALL(os_seek, fd, offset, whence)); }
-int plat_fs_close(int fd) { return gint_world_switch(GINT_CALL(os_close, fd)); }
-int plat_fs_unlink(const char *path) { return gint_world_switch(GINT_CALL(os_unlink, path)); }
-int plat_fs_rename(const char *from, const char *to) { return gint_world_switch(GINT_CALL(os_rename, from, to)); }
-int plat_fs_mkdir(const char *path) { return gint_world_switch(GINT_CALL(os_mkdir, path)); }
-int plat_fs_size(const char *path) { return gint_world_switch(GINT_CALL(os_size, path)); }
+int plat_fs_list(const char *path, char (*names)[PLAT_NAME_MAX], int max) {
+  return inOS(GINT_CALL(os_list, path, (void *)names, max));
+}
+
+int plat_fs_open(const char *path, int flags) { return inOS(GINT_CALL(os_open, path, flags)); }
+int plat_fs_read(int fd, void *buf, int n) { return inOS(GINT_CALL(os_read, fd, buf, n)); }
+int plat_fs_write(int fd, const void *buf, int n) { return inOS(GINT_CALL(os_write, fd, (void *)buf, n)); }
+int plat_fs_seek(int fd, int offset, int whence) { return inOS(GINT_CALL(os_seek, fd, offset, whence)); }
+int plat_fs_close(int fd) { return inOS(GINT_CALL(os_close, fd)); }
+int plat_fs_unlink(const char *path) { return inOS(GINT_CALL(os_unlink, path)); }
+int plat_fs_rename(const char *from, const char *to) { return inOS(GINT_CALL(os_rename, from, to)); }
+int plat_fs_mkdir(const char *path) { return inOS(GINT_CALL(os_mkdir, path)); }
+int plat_fs_size(const char *path) { return inOS(GINT_CALL(os_size, path)); }
 
 
 int main(void) {
