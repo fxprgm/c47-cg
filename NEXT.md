@@ -10,8 +10,9 @@ is done or found. Newest decisions at the top of each section.
 - **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: fixed in v0.1.8 (below).
   The user answers the reporter and asks them to try it after more than an hour off. If the
   user wants: send `docs/gint-osmenu-report.md` to gint (every gint add-in has the bug).
-- **Faster screen updates (branch claude/friendly-wright-vvrx0h, not merged or released)**:
-  merge, release by hand, then try it on the calculator: digits, EXE, menus and graphs should
+- **Faster screen updates (on main since 2026-12-11, not released yet)**: release by hand
+  (Actions, release, Run workflow on main), or it goes out with the next upstream sync; then
+  try it on the calculator: digits, EXE, menus and graphs should
   feel quicker, and the screen must stay right after saving/loading files and MENU and back.
 - **Try the latest build on the real calculator**: start, keys, speed of heavy work (solver,
   integration, big factorials), MENU and back, SHIFT+AC/ON off and on, manual save/load
