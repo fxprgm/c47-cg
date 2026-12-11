@@ -57,6 +57,7 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-11: synced with C47 upstream 0c6bf0c4 (5 commits: %HPR, %AER and %MG financial functions from FIN-12C; KEYSET no longer overwrites shift keys; ASN refresh and long top-row label spacing in the GTK simulator); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,092 tests now, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU and back, load) all pass.
 - 2026-12-09: synced with C47 upstream 4427c5c2 (12 commits: the solver and the equation editor report a syntax error in a formula, on ENTER too; implied multiplication with parentheses, (x+y)(a+b) and 2(x+y); manual and pgemu changes); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,050 tests now, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU and back, load) all pass.
 - 2026-12-05: synced with C47 upstream 397f53ac (3 commits, all documentation: redline utilities, longtable caption note, application notes list); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,045 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, load, MENU and back) all pass.
 - **2026-12-04: issue #3 fixed, v0.1.8 (MENU flashed the main menu and came back to C47 after more than
