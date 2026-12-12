@@ -10,8 +10,7 @@ is done or found. Newest decisions at the top of each section.
 - **Issue #3 (MENU bounces back into C47 after 60+ minutes off)**: fixed in v0.1.8 (below).
   The user answers the reporter and asks them to try it after more than an hour off. If the
   user wants: send `docs/gint-osmenu-report.md` to gint (every gint add-in has the bug).
-- **Faster screen updates (on main since 2026-12-11, not released yet)**: release by hand
-  (Actions, release, Run workflow on main), or it goes out with the next upstream sync; then
+- **Faster screen updates (released with the 2026-12-12 upstream sync)**:
   try it on the calculator: digits, EXE, menus and graphs should
   feel quicker, and the screen must stay right after saving/loading files and MENU and back.
 - **Try the latest build on the real calculator**: start, keys, speed of heavy work (solver,
@@ -61,6 +60,7 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-12: synced with C47 upstream 21a0dc4c (32 commits: faster and fixed F, lnbeta and hypergeometric distributions; PRTSNAP and PRTTEXT T47 commands and the GTK printer window; the WHO credits regenerated, one line longer; manual and RefDB47 docs). The layout patch reworked for WHO: on 224 rows whoStr1's lines are now 17 px apart (drawn from the last up) so that whoStr2's 17 lines fit from row 88; the other two patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,104 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU and back, load) all pass. This release also carries the faster screen updates of 2026-12-11.
 - 2026-12-11: **screen updates about twice as cheap.** A digit key cost 1.65 M instructions,
   most of it in `plat_flush` turning ~220 rows of C47's 1-bit screen into RGB565, ~19
   instructions a pixel, although C47 had changed only a few of them. Now `showRow` marks a
