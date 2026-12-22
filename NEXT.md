@@ -31,6 +31,10 @@ is done or found. Newest decisions at the top of each section.
   the 3,600 s per-chunk timeout, so the default run takes over two hours; the real comparison is
   `-v le,be` (5 minutes). Lower the controls' timeout or make le,be the default.
 
+- **Website screens**: rerunning `tools/site_shots.py` on C47 c3fb43f3 changes five: fs-start (the
+  version) and four of the graph how-to, whose menus now have a GRFRHS key (hg-stored, hg-window0,
+  hg-window, hg-exit2). Not committed: check the how-to's text against them first.
+
 - **The website**: more tutorials (complex numbers, the solver, graphs, programs, saving and
   loading files, units and constants, statistics), each with its key script; the user wants
   CG50 keys next to the R47's, screens whole or cropped.
@@ -60,6 +64,7 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-23: synced with C47 upstream c3fb43f3 (37 commits: ln, e^x and x^y faster with tabulated factors; ←ENG and ENG→ on complex numbers no longer overflow, PFX display no longer changes the value, and the electrical commands refuse strings; VERS programmable; system flag allocation fixed; t47 --remote and the T47 flag over the serial console; astronomy and chess glyphs in the fonts; run-from-flash legacy code removed); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (`-v le,be`: 91,232 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, a graph, save, load, MENU and back, relaunch) all pass.
 - 2026-12-21: synced with C47 upstream c7b04d8a (43 commits: Free42-compatible 42HMS+/-, 42DATE+, 42DDAYS and 42DOW; LastX semantics restored to the forty family's; a WOY week-number fix for years starting on a Sunday or Saturday; day names reused on the WDAY path; ALMA47 2.4.1 in one file for both models; the test suite resets the calculator before every test file; many manual fixes); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (`-v le,be`: 91,196 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, MENU, relaunch, load) all pass.
 - 2026-12-19: synced with C47 upstream 2539c8ff (20 commits: restoring a state or backup.cfg bounds the item numbers and pending function a file supplies; long integers to decimal text with mpz_get_str and real34 coefficients converted in groups of 9 digits; CHESS47 0.10.2, MOON47 2.4.0, ALMA47 2.4.0 and new demo programs; a serialize_cov test file); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,141 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, load, MENU and back, relaunch) all pass.
 - 2026-12-16: synced with C47 upstream 165950a3 (13 commits: histogram refitting, no menu shown while a program runs and a menu called up by hand in one; a FIN % fix for TIs; snap writes basename.REGS.TSV; WHO credits updated (still fits on 224 rows); the routine test suite runs nested_fast_cov instead of the 27 s nested_cov); the three patches applied unchanged. PC build, key and layout scripts, big-endian ppc (91,135 tests, the same 1,871 width failures on both CPUs) and the emulator (start, keys, save, load, MENU and back) all pass.
