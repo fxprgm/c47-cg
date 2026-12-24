@@ -38,6 +38,7 @@ GENERATED = {
     "src/generateConstants/constantPointers.h": "constantPointers.h",
     "src/generateConstants/constantPointers2.c": "constantPointers2.c",
     "src/generateCatalogs/softmenuCatalogs.h": "softmenuCatalogs.h",
+    "src/c47/unitTableIndices.h": "unitTableIndices.h",
 }
 
 

@@ -67,10 +67,10 @@ index 79c56e4..18d2ddc 100644
    }
    lcd_buffer[52 * row] = 1u;               // marks the line dirty, as DMCP does
 diff --git a/src/testSuite/testSuite.c b/src/testSuite/testSuite.c
-index 1dfcc9f..1f9c73e 100644
+index 82e644b..950e84d 100644
 --- a/src/testSuite/testSuite.c
 +++ b/src/testSuite/testSuite.c
-@@ -3481,7 +3481,7 @@ static bool_t covMatrixEditorScreenUnchangedPastLastRow(void) {
+@@ -4506,7 +4506,7 @@ static bool_t covMatrixEditorScreenUnchangedPastLastRow(void) {
    const uint32_t realsPerElement = (getRegisterDataType(matrixIndex) == dtReal34Matrix) ? 1 : 2;
    const uint32_t reals = openMatrixMIMPointer.header.matrixRows * openMatrixMIMPointer.header.matrixColumns * realsPerElement;
    const uint32_t pastEnd = (MATRIX_MAX_ROWS - MATRIX_MAX_ROWS_ON_STACK) * openMatrixMIMPointer.header.matrixColumns * realsPerElement;

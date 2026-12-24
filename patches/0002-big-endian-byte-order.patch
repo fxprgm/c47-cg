@@ -1,8 +1,8 @@
 diff --git a/src/c47/config.c b/src/c47/config.c
-index bdd2286a6..337d08bb9 100644
+index 00b9ab2..a156ae9 100644
 --- a/src/c47/config.c
 +++ b/src/c47/config.c
-@@ -1550,7 +1550,12 @@ void addTestPrograms(void) {
+@@ -1609,7 +1609,12 @@ void addTestPrograms(void) {
      }
      else {
        UINT bytesRead;
@@ -16,7 +16,7 @@ index bdd2286a6..337d08bb9 100644
        f_read(ppgm_fp, beginOfProgramMemory, numberOfBytesUsed,         &bytesRead);
        f_close(ppgm_fp);
  
-@@ -1571,7 +1576,9 @@ void addTestPrograms(void) {
+@@ -1630,7 +1635,9 @@ void addTestPrograms(void) {
        freeProgramBytes = numberOfBytesForTheTestPrograms - 2;
      }
      else {
@@ -28,7 +28,7 @@ index bdd2286a6..337d08bb9 100644
        if(numberOfBytesUsed > numberOfBytesForTheTestPrograms) {
          printf("Increase allocated memory for programs! File config.c 1st line of function addTestPrograms\n");
 diff --git a/src/c47/mathematics/random.c b/src/c47/mathematics/random.c
-index 807b84200..3617cdd47 100644
+index 807b842..3617cdd 100644
 --- a/src/c47/mathematics/random.c
 +++ b/src/c47/mathematics/random.c
 @@ -204,7 +204,6 @@ void fnRandom(uint16_t unusedButMandatoryParameter) {
@@ -55,10 +55,10 @@ index 807b84200..3617cdd47 100644
    if(seed == 0 && sequ == 0) {
      #if defined(TESTSUITE_BUILD)
 diff --git a/src/c47/programming/decode.c b/src/c47/programming/decode.c
-index c7533a150..02efd6ad3 100644
+index 0546ddb..4c2635d 100644
 --- a/src/c47/programming/decode.c
 +++ b/src/c47/programming/decode.c
-@@ -566,7 +566,7 @@ static void decodeLiteral(uint8_t *literalAddress) {
+@@ -576,7 +576,7 @@ static void decodeLiteral(uint8_t *literalAddress) {
        uint8_t base = *(literalAddress++);
  
        reallocateRegister(TEMP_REGISTER_1, dtShortInteger, 0, isShortIntegerBase(base) ? base : 10);
@@ -67,7 +67,7 @@ index c7533a150..02efd6ad3 100644
        shortIntegerToDisplayString(TEMP_REGISTER_1, tmpString, false, noBaseOverride, SCREEN_WIDTH);
        if(!isShortIntegerBase(base)) { // the digits are in base 10, and the ?? of a text literal without a base replaces the base 10 glyph
          xcopy(tmpString + stringByteLength(tmpString) - 2, baseChars, 2);
-@@ -580,15 +580,15 @@ static void decodeLiteral(uint8_t *literalAddress) {
+@@ -590,15 +590,15 @@ static void decodeLiteral(uint8_t *literalAddress) {
  
      case BINARY_REAL34: {
        real34_t realLiteral;
@@ -87,7 +87,7 @@ index c7533a150..02efd6ad3 100644
        break;
      }
 diff --git a/src/c47/programming/lblGtoXeq.c b/src/c47/programming/lblGtoXeq.c
-index a57bb98b4..8555b12d5 100755
+index 7da996e..ffe62e3 100755
 --- a/src/c47/programming/lblGtoXeq.c
 +++ b/src/c47/programming/lblGtoXeq.c
 @@ -604,7 +604,7 @@ static void _putLiteral(uint8_t *literalAddress) {
@@ -120,10 +120,10 @@ index a57bb98b4..8555b12d5 100755
          break;
        }
 diff --git a/src/c47/programming/manage.c b/src/c47/programming/manage.c
-index d8a82befe..47de76998 100644
+index 51867c8..1db995f 100644
 --- a/src/c47/programming/manage.c
 +++ b/src/c47/programming/manage.c
-@@ -788,6 +788,39 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
+@@ -796,6 +796,39 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
  
  
  
@@ -163,7 +163,7 @@ index d8a82befe..47de76998 100644
  static void _insertInProgram(const uint8_t *dat, uint16_t size) {
    //#define printarr(fmt, dat, len) for (uint16_t i = 0; i < len; i++) printf(fmt, dat[i])
    //printarr("%d ", dat, size);
-@@ -1287,9 +1320,8 @@ void pemCloseNumberInput(void) {
+@@ -1309,9 +1342,8 @@ void pemCloseNumberInput(void) {
                val += numBuffer[i] - 'a' + 10;
              }
            }
@@ -175,7 +175,7 @@ index d8a82befe..47de76998 100644
            _insertInProgram((uint8_t *)tmpString, (int32_t)(tmpPtr - tmpString));
            doneWithBinaryLiteral = true;
          }
-@@ -1312,9 +1344,8 @@ void pemCloseNumberInput(void) {
+@@ -1334,9 +1366,8 @@ void pemCloseNumberInput(void) {
            else {
              stringToReal34(numBuffer, &val);
            }
@@ -187,7 +187,7 @@ index d8a82befe..47de76998 100644
            _insertInProgram((uint8_t *)tmpString, (int32_t)(tmpPtr - tmpString));
            doneWithBinaryLiteral = true;
          }
-@@ -1358,12 +1389,10 @@ void pemCloseNumberInput(void) {
+@@ -1396,12 +1427,10 @@ void pemCloseNumberInput(void) {
            }
  
            *(tmpPtr++) = BINARY_COMPLEX34;
@@ -205,10 +205,10 @@ index d8a82befe..47de76998 100644
            doneWithBinaryLiteral = true;
          }
 diff --git a/src/c47/programming/manage.h b/src/c47/programming/manage.h
-index 595c4bc9d..6a264cef4 100644
+index 8e0c5e2..c2e35b9 100644
 --- a/src/c47/programming/manage.h
 +++ b/src/c47/programming/manage.h
-@@ -36,6 +36,14 @@
+@@ -37,6 +37,14 @@
    bool_t         isAtEndOfPrograms             (const uint8_t *step); // check for .END.
    bool_t         checkOpCodeOfStep             (const uint8_t *step, uint16_t op);
  
@@ -224,10 +224,10 @@ index 595c4bc9d..6a264cef4 100644
      return checkOpCodeOfStep(step, ITM_END);
    }
 diff --git a/src/c47/saveRestoreCalcState.c b/src/c47/saveRestoreCalcState.c
-index c2bfd613a..0faa8d90f 100644
+index 22dbb2f..a507a28 100644
 --- a/src/c47/saveRestoreCalcState.c
 +++ b/src/c47/saveRestoreCalcState.c
-@@ -1256,7 +1256,8 @@ void doSave(uint16_t saveType) {
+@@ -1282,7 +1282,8 @@ void doSave(uint16_t saveType) {
    save(tmpString, strlen(tmpString));
  
    for(i=0; i<currentSizeInBlocks; i++) {
@@ -237,7 +237,7 @@ index c2bfd613a..0faa8d90f 100644
      save(tmpString, strlen(tmpString));
    }
  
-@@ -2744,12 +2745,13 @@ int64_t stringToInt64(const char *str) {
+@@ -2896,12 +2897,13 @@ int64_t stringToInt64(const char *str) {
          readLine(tmpString, TMP_STR_LENGTH); // One block
          // No end-of-file break here, on purpose: this loop writes into memory resizeProgramMemory() sized from the same count, and stopping short would leave
          // the tail of program memory holding whatever the resize left. The empty reads past end of file zero it instead, which is the safer of the two.
@@ -255,10 +255,10 @@ index c2bfd613a..0faa8d90f 100644
        }
  
 diff --git a/src/c47/screen.c b/src/c47/screen.c
-index b2d4dd21e..691d99a64 100644
+index d439ed3..5f0fe22 100644
 --- a/src/c47/screen.c
 +++ b/src/c47/screen.c
-@@ -6807,77 +6807,77 @@ void fnScreenDump(uint16_t unusedButMandatoryParameter) {
+@@ -7092,77 +7092,77 @@ void fnScreenDump(uint16_t unusedButMandatoryParameter) {
      fwrite("BM", 1, 2, bmp);        // Offset 0x00  0  BMP header
  
      uint32 = ((SCREEN_WIDTH/8 + 2) * yRows) + 0x82;
@@ -369,7 +369,7 @@ index b2d4dd21e..691d99a64 100644
  
      // Offset 0x82  bit map data
      uint16 = 0;
-@@ -6894,7 +6894,7 @@ void fnScreenDump(uint16_t unusedButMandatoryParameter) {
+@@ -7179,7 +7179,7 @@ void fnScreenDump(uint16_t unusedButMandatoryParameter) {
            uint8 = 0;
          }
        }
@@ -379,10 +379,10 @@ index b2d4dd21e..691d99a64 100644
  
  
 diff --git a/src/c47/screen.h b/src/c47/screen.h
-index d0e91a330..ebf033ef0 100755
+index 85a57ec..16a7393 100755
 --- a/src/c47/screen.h
 +++ b/src/c47/screen.h
-@@ -263,4 +263,16 @@
+@@ -265,4 +265,16 @@
    void     showShiftStateF                    (void);
    void     showShiftStateG                    (void);
    void     displayShiftAndTamBuffer           (void);
@@ -400,10 +400,10 @@ index d0e91a330..ebf033ef0 100755
 +  #endif // PC_BUILD
  #endif // !SCREEN_H
 diff --git a/src/c47/softmenus.c b/src/c47/softmenus.c
-index 02ad9c583..f81a8e1ba 100644
+index 36174b7..a0c26d9 100644
 --- a/src/c47/softmenus.c
 +++ b/src/c47/softmenus.c
-@@ -4505,77 +4505,77 @@ void fnMenuDump(uint16_t menu, uint16_t item, uint16_t newFilenameformat, const
+@@ -4797,77 +4797,77 @@ void fnMenuDump(uint16_t menu, uint16_t item, uint16_t newFilenameformat, const
    fwrite("BM", 1, 2, bmp);        // Offset 0x00  0  BMP header
  
    uint32 = ((SCREEN_WIDTH/8 + 2) * (SCREEN_HEIGHT-171)) + 0x82;
@@ -514,7 +514,7 @@ index 02ad9c583..f81a8e1ba 100644
  
    // Offset 0x82  bit map data
    uint16 = 0;
-@@ -4592,7 +4592,7 @@ void fnMenuDump(uint16_t menu, uint16_t item, uint16_t newFilenameformat, const
+@@ -4884,7 +4884,7 @@ void fnMenuDump(uint16_t menu, uint16_t item, uint16_t newFilenameformat, const
          uint8 = 0;
        }
      }
@@ -524,18 +524,18 @@ index 02ad9c583..f81a8e1ba 100644
  
  
 diff --git a/src/testSuite/testSuite.c b/src/testSuite/testSuite.c
-index 72bf34c82..5ddcd7bab 100644
+index 672835a..82e644b 100644
 --- a/src/testSuite/testSuite.c
 +++ b/src/testSuite/testSuite.c
-@@ -84,6 +84,7 @@ void covSolveErr(uint16_t which);
+@@ -93,6 +93,7 @@ void covSolveErr(uint16_t which);
  void covLoadPgm(uint16_t unusedButMandatoryParameter);
  void covLoadPgmLongLabel(uint16_t unusedButMandatoryParameter);
  void covRestoreWeekRule(uint16_t unusedButMandatoryParameter);
 +void covLoadLiteralPgm(uint16_t unusedButMandatoryParameter);
  void covLoadStateLongLabel(uint16_t unusedButMandatoryParameter);
  void covIterationTi(uint16_t which);
- void covExportLongLiteral(uint16_t unusedButMandatoryParameter);
-@@ -355,6 +356,7 @@ const funcTest_t funcTestNoParam[] = {
+ #if defined(OPTION_UNIT_ALGEBRA)
+@@ -414,6 +415,7 @@ const funcTest_t funcTestNoParam[] = {
    {"fnErrThenUndoCov",           covErrThenUndo,              1 },
    {"fnMvarPageNoPgmCov",         covMvarPageNoProgram,        1 },
    {"fnLoadPgmLongLabelCov",      covLoadPgmLongLabel,         1 },
@@ -543,7 +543,7 @@ index 72bf34c82..5ddcd7bab 100644
    {"fnLoadStateLongLabelCov",    covLoadStateLongLabel,       1 },
    {"fnRestoreWeekRuleCov",       covRestoreWeekRule,          1 },
    {"fnIterationTiCov",           covIterationTi,              1 },
-@@ -2924,6 +2926,21 @@ void covExportLongLiteral(uint16_t unusedButMandatoryParameter) {
+@@ -3700,6 +3702,21 @@ void covExportLongLiteral(uint16_t unusedButMandatoryParameter) {
    int32ToReal34(correct ? 1 : 0, REGISTER_REAL34_DATA(REGISTER_X));
  }
  
@@ -567,7 +567,7 @@ index 72bf34c82..5ddcd7bab 100644
    // of at most 2 bytes, MAX_LABEL_NAME_LENGTH in defines.h); fnLoadProgram screens the file in a first pass,
 diff --git a/src/testSuite/tests/pgm_literal_endian.txt b/src/testSuite/tests/pgm_literal_endian.txt
 new file mode 100644
-index 000000000..a3c29966f
+index 0000000..a3c2996
 --- /dev/null
 +++ b/src/testSuite/tests/pgm_literal_endian.txt
 @@ -0,0 +1,13 @@
@@ -585,10 +585,10 @@ index 000000000..a3c29966f
 +In:  FL_ASLIFT=1 RX=Real:"0" PGM="LT"
 +Out: EC=0 RZ=ShoI:"102030405060708#16" RY=Real:"2" RX=Cplx:"3 i 4"
 diff --git a/src/testSuite/tests/testSuiteList.txt b/src/testSuite/tests/testSuiteList.txt
-index ead155431..f5d297c78 100644
+index 0f148da..3aef408 100644
 --- a/src/testSuite/tests/testSuiteList.txt
 +++ b/src/testSuite/tests/testSuiteList.txt
-@@ -490,6 +490,7 @@ tvm_cov
+@@ -496,6 +496,7 @@ tvm_cov
  ; clear - clcvar_cov clears the loaded sample programs' local variables,
  ; matrix2_cov leaves the indexed-matrix pointer set, serialize_state_cov saves
  ; the loaded programs and reloads the whole state from file, pgm_solve_cov

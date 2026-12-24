@@ -1,5 +1,5 @@
 diff --git a/src/c47/browsers/asnBrowser.c b/src/c47/browsers/asnBrowser.c
-index e29cbe557..db6bd0eb7 100644
+index 72167b2..b4e9896 100644
 --- a/src/c47/browsers/asnBrowser.c
 +++ b/src/c47/browsers/asnBrowser.c
 @@ -12,9 +12,9 @@
@@ -24,7 +24,7 @@ index e29cbe557..db6bd0eb7 100644
      for(key=0; key<37; key++) {
        if(key<17) {
 diff --git a/src/c47/browsers/flagBrowser.c b/src/c47/browsers/flagBrowser.c
-index ddd4cd952..972d14e84 100644
+index ddd4cd9..972d14e 100644
 --- a/src/c47/browsers/flagBrowser.c
 +++ b/src/c47/browsers/flagBrowser.c
 @@ -7,6 +7,11 @@
@@ -92,7 +92,7 @@ index ddd4cd952..972d14e84 100644
        }
      }
 diff --git a/src/c47/browsers/fontBrowser.c b/src/c47/browsers/fontBrowser.c
-index 3ec649878..f2245a7fb 100644
+index 3ec6498..f2245a7 100644
 --- a/src/c47/browsers/fontBrowser.c
 +++ b/src/c47/browsers/fontBrowser.c
 @@ -2,6 +2,7 @@
@@ -178,7 +178,7 @@ index 3ec649878..f2245a7fb 100644
  
      else {
 diff --git a/src/c47/browsers/registerBrowser.c b/src/c47/browsers/registerBrowser.c
-index e23edff65..999915205 100644
+index bfecda9..d98cdd4 100644
 --- a/src/c47/browsers/registerBrowser.c
 +++ b/src/c47/browsers/registerBrowser.c
 @@ -10,6 +10,11 @@
@@ -193,7 +193,7 @@ index e23edff65..999915205 100644
    static void _showRegisterInRbr(calcRegister_t regist, int16_t registerNameWidth) {
      switch(getRegisterDataType(regist)) {
        case dtReal34: {
-@@ -183,42 +188,42 @@
+@@ -198,42 +203,42 @@
      }
  
      if(rbrMode == RBR_GLOBAL) { // Global registers
@@ -244,7 +244,7 @@ index e23edff65..999915205 100644
            }
          }
        }
-@@ -230,22 +235,22 @@
+@@ -245,22 +250,22 @@
      }
  
      else if(rbrMode == RBR_NAMED) { // Named variables
@@ -271,7 +271,7 @@ index e23edff65..999915205 100644
          }
          else { // Reserved variables
            if(regist < FIRST_RESERVED_VARIABLE) {
-@@ -257,15 +262,15 @@
+@@ -272,15 +277,15 @@
              sprintf(tmpString, "%s:", (char *)allReservedVariables[regist - FIRST_RESERVED_VARIABLE].reservedVariableName + 1);
  
              // variable name
@@ -291,7 +291,7 @@ index e23edff65..999915205 100644
          }
        }
 diff --git a/src/c47/c47.c b/src/c47/c47.c
-index 57f4628eb..436673e6d 100644
+index 9615528..a2b563f 100644
 --- a/src/c47/c47.c
 +++ b/src/c47/c47.c
 @@ -34,7 +34,7 @@ const font_t          *cursorFont;
@@ -304,7 +304,7 @@ index 57f4628eb..436673e6d 100644
  uint8_t calcModel = (CALCMODEL == USER_R47 ? USER_R47f_g : CALCMODEL);          //Default set by compiler is "USER_R47" and the profile is changed to USER_R47f_g
  
 diff --git a/src/c47/c47Extensions/graphs.c b/src/c47/c47Extensions/graphs.c
-index a4738caad..ccff0733a 100644
+index a4738ca..ccff073 100644
 --- a/src/c47/c47Extensions/graphs.c
 +++ b/src/c47/c47Extensions/graphs.c
 @@ -530,7 +530,7 @@ void graph_text(void) {
@@ -317,10 +317,10 @@ index a4738caad..ccff0733a 100644
      grphNumFormatter(ss, "(", xmind, 2, "");
      ypos += 19;
 diff --git a/src/c47/defines.h b/src/c47/defines.h
-index 8ee6cac94..90051da11 100644
+index cbe261e..e941268 100644
 --- a/src/c47/defines.h
 +++ b/src/c47/defines.h
-@@ -859,8 +859,8 @@
+@@ -874,8 +874,8 @@
  
  #define NUMERIC_FONT_HEIGHT                       36 // In pixel. Used in the font browser application
  #define STANDARD_FONT_HEIGHT                      22 // In Pixel. Used in the font browser application
@@ -330,8 +330,8 @@ index 8ee6cac94..90051da11 100644
 +#define NUMBER_OF_STANDARD_FONT_LINES_PER_SCREEN   7 // Used in the font browser application (c47-cg: 8 on a 240-row screen)
  
  #define AIM_BUFFER_LENGTH                       1024 // WP=199 double byte glyphs + trailing 0 + 1 byte to round up to a 4 byte boundary; JM increase from WP43 to 512*2 so as to exceed the 508*2+extras;
- #define TAM_BUFFER_LENGTH                         56 // Longest TAM prompt is ASSIGN of a conversion with a quoted key name, worst case 55 bytes:
-@@ -1629,22 +1629,27 @@ static inline uint8_t regCtoKS(const int16_t regC) {
+ #define UNIT_ENTRY_MAX_GLYPHS                     32 // The unit expression UENTRY takes, which is what the prompt line has room for
+@@ -1655,22 +1655,27 @@ static inline uint8_t regCtoKS(const int16_t regC) {
  
  
  
@@ -365,7 +365,7 @@ index 8ee6cac94..90051da11 100644
  
  
  // Status bar updating mode
-@@ -1684,7 +1689,7 @@ static inline uint8_t regCtoKS(const int16_t regC) {
+@@ -1710,7 +1715,7 @@ static inline uint8_t regCtoKS(const int16_t regC) {
  #define X_TIME_NODATE                              25 // note: time start with the date absent: the date position, keeps the top left shift area free
  #define X_TIME_WOY      (getSystemFlag(FLAG_TDM24) ? 17 : 12) // note: time start when WoY follows and the date is absent; left of X_TIME_NODATE, the longer 12h time further
  #define X_WOY                                      81 // note: WoY start behind the date or the time (10 character date width); a shorter predecessor is padded up to this column
@@ -375,10 +375,10 @@ index 8ee6cac94..90051da11 100644
  #define X_COMPLEX_MODE        (X_HOURGLASS_GRAPHS + 6)//
  #define X_COMPLEX_MODE_ADJ               -8           // note: auto moved left if REAL_COMPLEX is not present
 diff --git a/src/c47/display.c b/src/c47/display.c
-index 46b0a8047..59e415152 100644
+index 2259138..4d79bb6 100644
 --- a/src/c47/display.c
 +++ b/src/c47/display.c
-@@ -4041,7 +4041,7 @@ XFNentryPoint:
+@@ -4053,7 +4053,7 @@ XFNentryPoint:
          if(IntShowMode == SHOWSML) {
            SHOW_reset();
            temporaryInformation = TI_SHOW_REGISTER_SMALL;
@@ -387,7 +387,7 @@ index 46b0a8047..59e415152 100644
            prepIntoLines(errorMessage, true, last, &source, &standardFont, SCREEN_WIDTH, numberOfLines, startingLine);
            if(tmpString[0] != 0) {
              goto goBreak1; //break if first line first character is non-terminator and display
-@@ -4059,7 +4059,7 @@ XFNentryPoint:
+@@ -4071,7 +4071,7 @@ XFNentryPoint:
          if(IntShowMode == SHOWTNY) {
            SHOW_reset();
            temporaryInformation = TI_SHOW_REGISTER_TINY;
@@ -396,7 +396,7 @@ index 46b0a8047..59e415152 100644
            startingLine = 0;
            prepIntoLines(errorMessage, true, last, &source, &tinyFont, SCREEN_WIDTH, numberOfLines, startingLine);
  
-@@ -4330,7 +4330,7 @@ goBreak1:
+@@ -4352,7 +4352,7 @@ goBreak1:
  
          if(IntShowMode == SHOWSML) {
            temporaryInformation = TI_SHOW_REGISTER_SMALL;
@@ -406,10 +406,10 @@ index 46b0a8047..59e415152 100644
          }
          else {
 diff --git a/src/c47/plotstat.c b/src/c47/plotstat.c
-index a6bfd8968..0f9d139c2 100644
+index aaf174a..8bdff62 100644
 --- a/src/c47/plotstat.c
 +++ b/src/c47/plotstat.c
-@@ -268,8 +268,8 @@ void removePixel(uint32_t x, uint32_t y) {
+@@ -272,8 +272,8 @@ void removePixel(uint32_t x, uint32_t y) {
  
  void clearScreenPixels(void) {
    lcd_fill_rect(SCREEN_WIDTH-SCREEN_HEIGHT_GRAPH, 0, SCREEN_HEIGHT_GRAPH, SCREEN_HEIGHT_GRAPH, LCD_SET_VALUE);
@@ -420,7 +420,7 @@ index a6bfd8968..0f9d139c2 100644
  }
  
  
-@@ -354,7 +354,7 @@ void plotline2(int16_t xo, int16_t yo, int16_t xn, int16_t yn) {
+@@ -358,7 +358,7 @@ void plotline2(int16_t xo, int16_t yo, int16_t xn, int16_t yn) {
    static bool_t ifAnyMax(uint16_t *px, uint16_t *py, int cnt) {
      for(int rr = 0; rr < cnt; rr++) {
        //printf("%d %d\n",px[rr],py[rr]);
@@ -429,7 +429,7 @@ index a6bfd8968..0f9d139c2 100644
          return true;
        }
      }
-@@ -1198,7 +1198,7 @@ void grphNumFormatter(char* s02, const char* s01, double inreal, int8_t digits,
+@@ -1202,7 +1202,7 @@ void grphNumFormatter(char* s02, const char* s01, double inreal, int8_t digits,
  
  #define horOffsetR 109+5 //digit righ side aliognment
  #define autoinc 19 //text line spacing
@@ -438,7 +438,7 @@ index a6bfd8968..0f9d139c2 100644
  #define horOffset 1 //labels from the left
  
  
-@@ -1516,7 +1516,7 @@ currentKeyCode = 255;
+@@ -1554,7 +1554,7 @@ currentKeyCode = 255;
        grphNumFormatter(ss, "(", xmaxd, 2, "");
        grphNumFormatter(tt, radixProcess(tmpbuf, "#"), ymaxd, 2, ")");
        strcat(tt, padEquals(tmpbuf, ss));
@@ -447,7 +447,7 @@ index a6bfd8968..0f9d139c2 100644
        grphNumFormatter(ss, radixProcess(tmpbuf, "#"), ymaxd, 2, ")");
        showString(padEquals(tmpbuf, ss), &standardFont, n+3,           Y_POSITION_OF_REGISTER_Z_LINE + autoinc*index++  -3  + autoshift + 2, vmNormal, false, false);
  
-@@ -1850,7 +1850,7 @@ void graphDrawLRline(uint16_t selection) {
+@@ -1888,7 +1888,7 @@ void graphDrawLRline(uint16_t selection) {
          uint16_t ssw = showStringEnhanced(padEquals(tmpbuf, ss), &standardFont, 0, 0, vmNormal, false, false, NO_compress, NO_raise, NO_Show, NO_Bold, NO_LF);
          grphNumFormatter(tt, radixProcess(tmpbuf, "#"), ymaxd, 2, ")");
          uint16_t ttw = showStringEnhanced(padEquals(tmpbuf, tt), &standardFont, 0, 0, vmNormal, false, false, NO_compress, NO_raise, NO_Show, NO_Bold, NO_LF);
@@ -457,10 +457,10 @@ index a6bfd8968..0f9d139c2 100644
          grphNumFormatter(ss, "(", xmind, 2, "");
          n = showString(padEquals(tmpbuf, ss), &standardFont, horOffset, Y_POSITION_OF_REGISTER_Z_LINE + autoinc*index    -2  +autoshift + 2, vmNormal, false, false);
 diff --git a/src/c47/programming/manage.c b/src/c47/programming/manage.c
-index d9a7108f3..6f9b69fef 100644
+index caef528..51867c8 100644
 --- a/src/c47/programming/manage.c
 +++ b/src/c47/programming/manage.c
-@@ -530,7 +530,7 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
+@@ -527,7 +527,7 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
      //
      uint32_t currentStepNumber, firstDisplayedStepNumber;
      uint16_t line, firstLine;
@@ -469,7 +469,7 @@ index d9a7108f3..6f9b69fef 100644
      uint8_t *step, *nextStep;
      bool_t lblOrEnd;
      videoMode_t vm = vmNormal;
-@@ -602,7 +602,7 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
+@@ -599,7 +599,7 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
        }
      #endif // OPTION_STRUCT_INDENT
  
@@ -478,7 +478,7 @@ index d9a7108f3..6f9b69fef 100644
        nextStep = findNextStep(step);
        //uint16_t stepSize = (uint16_t)(nextStep - step);
        sprintf(tmpString, "%04d:" STD_SPACE_4_PER_EM, firstDisplayedLocalStepNumber + line - lineOffset + lineOffsetTam);
-@@ -737,7 +737,7 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
+@@ -734,7 +734,7 @@ void fnPem(uint16_t unusedButMandatoryParameter) {
          showString(tmpString, &standardFont, pemLeftOffset(Y_POSITION_OF_REGISTER_T_LINE + 21 * line) + (lblOrEndOrXeq ? 41 : gto ? 81 : 61), Y_POSITION_OF_REGISTER_T_LINE + 21 * line, vmNormal,  false, false);
        #endif // OPTION_STRUCT_INDENT
        offset = 300;
@@ -488,10 +488,10 @@ index d9a7108f3..6f9b69fef 100644
          showString(tmpString + offset, &standardFont, pemLeftOffset(Y_POSITION_OF_REGISTER_T_LINE + 21 * (line)) + 61 + pemIndent, Y_POSITION_OF_REGISTER_T_LINE + 21 * (line), vmNormal,  false, false);
          numberOfExtraLines--;
 diff --git a/src/c47/screen.c b/src/c47/screen.c
-index e4e7b4b5d..f63c74a2e 100644
+index f8bfbb0..9456be9 100644
 --- a/src/c47/screen.c
 +++ b/src/c47/screen.c
-@@ -728,7 +728,7 @@ void execTimerApp(uint16_t timerType) {
+@@ -818,7 +818,7 @@ void execTimerApp(uint16_t timerType) {
      uint8_t lineCount, maxLine;
      lineCount = greyType ? SOFTMENU_HEIGHT - 3 : 3;
      if(yUnderlined <= 2) {
@@ -500,7 +500,7 @@ index e4e7b4b5d..f63c74a2e 100644
        // reset display to the buffer without shade
        lcd_refresh_lines (maxLine-lineCount, lineCount);
      }
-@@ -738,7 +738,7 @@ void execTimerApp(uint16_t timerType) {
+@@ -828,7 +828,7 @@ void execTimerApp(uint16_t timerType) {
      }
      uint8_t xBg[6], xIndex, line;
      uint16_t j, buff_bit, colIncrease = greyType ? 5 : 2;
@@ -509,7 +509,7 @@ index e4e7b4b5d..f63c74a2e 100644
      // Get current background from corner pixels
      for(xIndex = 0;xIndex < 6; xIndex++) {
        buff_bit = getLine_buffer_bit(KEY_X[xIndex]+1);
-@@ -1799,12 +1799,15 @@ return res;
+@@ -1910,12 +1910,15 @@ return res;
    }
  
  
@@ -526,7 +526,7 @@ index e4e7b4b5d..f63c74a2e 100644
  
        int offs = (temporaryInformation == TI_SHOW_REGISTER_BIG ? - 2 : temporaryInformation == TI_SHOW_REGISTER_SMALL ? 0 : temporaryInformation == TI_SHOW_REGISTER_TINY ? 0 : 0);
  
-@@ -1828,7 +1831,6 @@ return res;
+@@ -1939,7 +1942,6 @@ return res;
  
  
    void showDisp(uint16_t offset, uint8_t _h1) {
@@ -534,7 +534,16 @@ index e4e7b4b5d..f63c74a2e 100644
      const uint32_t line_hMultiLineEdOffset = Y_POSITION_OF_REGISTER_T_LINE - 3;
  
      uint32_t w = stringWidthWithLimitC47(tmpString + offset, stdnumEnlarge, nocompress, SCREEN_WIDTH, true, true);
-@@ -3740,8 +3742,37 @@ static void displayLRtemporaryInformation(char *prefix1, char *prefix2, char *pr
+@@ -2511,7 +2513,7 @@ return res;
+       uint32_t yStart = Y_POSITION_OF_REGISTER_X_LINE - REGISTER_LINE_HEIGHT*(regist - REGISTER_X);
+       uint32_t height = 32;
+ 
+-      if(clearTop) {
++      if(clearTop && regist == REGISTER_T) { // c47-cg: every line; at 32 px a line there is no gap above Z, Y and X, only the foot of the line above (the underscore before a unit)
+         yStart -= 4;
+         height += 4;
+       }
+@@ -3883,8 +3885,37 @@ static void displayLRtemporaryInformation(char *prefix1, char *prefix2, char *pr
          if(regist == REGISTER_X) {
            clearScreenExcludingStatusBar(203);   // the region guards in _selectiveClearScreen leave part of the menu strip uncleared
            showSoftmenu(-MNU_SHOW);
@@ -574,7 +583,7 @@ index e4e7b4b5d..f63c74a2e 100644
            screenUpdatingMode |=  SCRUPD_MANUAL_MENU;
          }
          if(regist == REGISTER_T || regist == REGISTER_Z || regist == REGISTER_Y || regist == REGISTER_X) {
-@@ -3976,7 +4007,7 @@ static void displayLRtemporaryInformation(char *prefix1, char *prefix2, char *pr
+@@ -4119,7 +4150,7 @@ static void displayLRtemporaryInformation(char *prefix1, char *prefix2, char *pr
            case REGISTER_X:{
                clearScreenOld(!clrStatusBar, clrRegisterLines, clrSoftkeys);
                int16_t nn = 0;
@@ -583,7 +592,7 @@ index e4e7b4b5d..f63c74a2e 100644
                  showDispSmall( nn * SHOWLineSize, nn);          // L1
                  nn++;
                }
-@@ -7066,13 +7097,13 @@ void fnPoint(uint16_t unusedButMandatoryParameter) {
+@@ -7291,13 +7322,13 @@ void fnPoint(uint16_t unusedButMandatoryParameter) {
        if(x < 0) {                  // Draw a vertical line at |x|
          x = (x > -SCREEN_WIDTH ? -x : 0);       // -400 is mapped to x=0
          a = (x == 0 ? 0 : 1);                   // to clip x
@@ -601,7 +610,7 @@ index e4e7b4b5d..f63c74a2e 100644
        }
      }
 diff --git a/src/c47/screen.h b/src/c47/screen.h
-index 806b71ab4..d0e91a330 100755
+index 55487dd..85a57ec 100755
 --- a/src/c47/screen.h
 +++ b/src/c47/screen.h
 @@ -85,11 +85,12 @@
@@ -622,10 +631,10 @@ index 806b71ab4..d0e91a330 100755
      #define clearScreen(cnt)                        do { lcd_fill_rect(0,  0, SCREEN_WIDTH, 240, LCD_SET_VALUE); forceSBupdate(); printf("CLEARFULLSCREEN Macro %u\n",         (uint16_t)cnt);} while(0)  //set last to undefined to force first refresh condition to be true
      #define clearScreenExcludingStatusBar(cnt)      do { lcd_fill_rect(0, 20, SCREEN_WIDTH, 220, LCD_SET_VALUE);                  printf("CLEARFULLSCREEN EXCL SB Macro %u\n", (uint16_t)cnt);} while(0)  //set last to undefined to force first refresh condition to be true
 diff --git a/src/c47/softmenus.c b/src/c47/softmenus.c
-index c650e42a0..d4fcd9e72 100644
+index 7d1af44..36174b7 100644
 --- a/src/c47/softmenus.c
 +++ b/src/c47/softmenus.c
-@@ -2024,7 +2024,7 @@ bool_t maxfgLines(int16_t y) {
+@@ -2254,7 +2254,7 @@ bool_t maxfgLines(int16_t y) {
        return false;
      }
      if(0 <= ySoftKey && ySoftKey <= 2) {
@@ -634,7 +643,7 @@ index c650e42a0..d4fcd9e72 100644
        *y2 = *y1 + SOFTMENU_HEIGHT;
      }
      else {
-@@ -3753,7 +3753,7 @@ void showSoftmenuCurrentPart(void) {
+@@ -4042,7 +4042,7 @@ void showSoftmenuCurrentPart(void) {
              if((getSystemFlag(FLAG_G_DOUBLETAP) && (BLOCK_DOUBLEPRESS_MENU(softmenu[m].menuItem, x, y))) ||           // Indicate disabled double tap
                 (softmenu[m].menuItem == -MNU_TIMERF && y == 0)) {                           // If stopwatch is open
                int16_t yStrokeA = SCREEN_HEIGHT - (y-currentFirstItem/6)*23 - 1;
@@ -643,7 +652,7 @@ index c650e42a0..d4fcd9e72 100644
                plotline1(xStrokeA +2+4, yStrokeA -16-3-1, xStrokeA +2+4+5-1, yStrokeA -16-3+5);
              }
            }
-@@ -3826,7 +3826,7 @@ void showSoftmenuCurrentPart(void) {
+@@ -4115,7 +4115,7 @@ void showSoftmenuCurrentPart(void) {
      }
  
      if(0 <= yDotted && yDotted <= 2) {
