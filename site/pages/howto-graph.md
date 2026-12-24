@@ -34,7 +34,9 @@ editor, set the window, and draw it. The same steps work for any function of x.
 
 5. Press [[ENTER]]. The editor closes and the EQN menu shows your equation. Its softkeys now
    work on it: **EDIT**, the derivatives **f″** and **f′**, the integral **∫f**, **Solve**,
-   and **Graph** with [[cg SHIFT]].
+   and **Graph** with [[cg SHIFT]]. The box next to it, **GRFRHS**, only matters for an
+   equation with an = sign: ticked, it graphs the right side instead of the left. Leave it
+   empty here.
 
    ![](screen:hg-stored@0,152,396,224)
 

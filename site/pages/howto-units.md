@@ -7,7 +7,9 @@ from the **CONV** menu. You type the number first, then press the conversion.
 
 1. Type [[1]] [[0]] [[0]], then press [[f CONV]] (SHIFT then 2). The CONV menu lists the
    kinds of units, in three rows: [[F1]] to [[F6]] for the bottom row, with [[cg SHIFT]]
-   first for the middle row and with [[cg ALPHA]] first for the top row.
+   first for the middle row and with [[cg ALPHA]] first for the top row. The small arrows at
+   the top left mean that the menu has more pages ([[↓]]), for calculating with units; this
+   page only needs the first.
 
    ![](screen:hu-conv)
 

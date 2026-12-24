@@ -8,6 +8,12 @@ wait 200
 key SHIFT_F 2
 wait 300
 shot hu-conv
+# the arrows at its top left: more pages, the commands for values with a unit; then back
+key DOWN
+wait 300
+shot hu-conv2
+key UP
+wait 300
 # F4 = Length
 key F4
 wait 300

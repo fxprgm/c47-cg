@@ -1,0 +1,41 @@
+# Screens behind what "Graph a function" (site/pages/howto-graph.md) says of GRFRHS: x^2 - 2 = 1,
+# drawn with GRFRHS off (the left side, the parabola) and on (the right side, the line y = 1).
+wait 2000
+key EXIT
+wait 300
+key SHIFT_F MUL
+wait 300
+key F1
+wait 300
+# x ^, NUM on, 2 - 2; the editor's third page (DOWN from the first) has = on f F1; then 1
+key 3 F3 SHIFT_F F2 2 SUB 2
+wait 200
+key DOWN
+wait 300
+key SHIFT_F F1
+wait 300
+key 1
+wait 300
+key ENTER
+wait 500
+# Graph, Graphs, the window of the how-to, Draw
+key SHIFT_F F6
+wait 500
+key F5
+wait 300
+key 3 CHS F1 3 F2 3 CHS F3 8 F4
+wait 300
+key F5
+wait 8000
+shot hg-rhs-off
+# EXIT, Graphs: the window again; f F5 = GRFRHS on, Draw
+key EXIT
+wait 1000
+key F5
+wait 300
+key SHIFT_F F5
+wait 300
+shot hg-rhs-box
+key F5
+wait 8000
+shot hg-rhs-on
