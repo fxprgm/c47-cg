@@ -46,6 +46,9 @@ is done or found. Newest decisions at the top of each section.
   in C47's own simulator and report upstream if it is theirs. Then a how-to on it.
 - **More how-tos**: angles (DEG/RAD, the TRG menu), statistics, the solver, a first program,
   complex numbers, saving and loading.
+- **A graph after MENU and back** has a gap: the top of the curve, near the y axis, is missing
+  (emulator, `tests/readme_graph.txt` then MENU, EXE; the same with C47 6fe9901b, so not from
+  the 2026-12-27 sync). Find what clears those rows and redraw them.
 - **SNAP** (screenshots): `create_screenshot` in `src/dmcp_sys.c` saves nothing; write a 1-bit
   BMP of the 396x224 view to `\C47\SCREENS` as the R47 does.
 - **Battery** in the status bar: `get_vbat` returns a fixed 3.3 V; read the CG50's battery
@@ -60,6 +63,7 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-27: synced with C47 upstream 85caeac6 (19 commits: D.MS angles too wide for the line keep their sign and degree digits, in the small font or with an exponent; the exponent limit RNG is 6144, not 6145; IRFRAC display searches each value once; ENTER's assignment can be cleared in user mode); the three patches applied unchanged. PC build, key and layout scripts (only the version text changed), big-endian ppc (`-v le,be`: 94,442 tests, the same 1,872 width failures on both CPUs) and the emulator (start, keys, a graph, save, load, MENU and back, relaunch) all pass. The one new width failure is a new upstream test (`drm_dms_time_cov.txt`, a 34-digit D.MS angle that fits 400 pixels but not 396); without the layout patch it passes.
 - 2026-12-25: website screens remade on C47 6fe9901b: eight changed. fs-start (the version); hg-stored,
   hg-window0, hg-window and hg-exit2 (the GRFRHS key); hu-conv, hu-exit2 and hu-done (the arrows of
   the CONV menu, which now has pages for calculating with units). The graph how-to says what GRFRHS
@@ -173,6 +177,6 @@ is done or found. Newest decisions at the top of each section.
 ## How to test (see README)
 
 - PC: `python tools/build_host.py --mini-gmp`, then `build/c47cg_host_mini tests/<script>.txt`.
-- Big-endian: `python3 tools/test_bigendian.py --arch ppc` (only the known 1,871 width
+- Big-endian: `python3 tools/test_bigendian.py --arch ppc` (only the known 1,872 width
   failures, on both CPUs alike).
 - Emulator: hexbinoct/casio-cg50, `emu_go/c47_probe_test.go` (needs a CG50 flash image).

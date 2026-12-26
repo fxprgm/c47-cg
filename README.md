@@ -79,7 +79,7 @@ press MENU or switch off, so it is as you left it next time.
 ## Testing
 
 - **Upstream's own test suite on a big-endian CPU:** `python3 tools/test_bigendian.py --arch ppc`
-  builds upstream's `src/testSuite` (91,050 tests) natively and for 32-bit big-endian PowerPC,
+  builds upstream's `src/testSuite` (94,442 tests) natively and for 32-bit big-endian PowerPC,
   runs it under qemu-user, and compares the two (setup at the top of the script).
   `patches/0002-big-endian-byte-order.patch` holds what it found (and `0003` keeps the test
   suite's screen buffer at 400x240 under the layout patch): program literals, the
@@ -87,10 +87,11 @@ press MENU or switch off, so it is as you left it next time.
   files have, so files move between the CG50 and other C47 calculators; SEED gives the same
   random sequence on any CPU. With it, big-endian and little-endian fail exactly the same
   tests.
-- **Those that fail on both, by design:** 1,871 tests expect the R47's 400-pixel width. With
+- **Those that fail on both, by design:** 1,872 tests expect the R47's 400-pixel width. With
   396 pixels a few numbers no longer fit and are shown in scientific notation (1,856 tests in
   `drm_longint_cov.txt`, e.g. a 21-digit negative integer), and screenshot hashes change
-  (15 in `graphs_cov.txt` and `nested_cov.txt`). Without the layout patch all 91,050 pass.
+  (15 in `graphs_cov.txt` and `nested_cov.txt`); one in `drm_dms_time_cov.txt` is a 34-digit
+  D.MS angle. Without the layout patch all 94,442 pass.
 - **The add-in's own code** (`src/`) runs in the PC test build with key scripts
   (`tests/*.txt`; `tests/run_layout.py` runs the layout ones).
 - **The add-in itself** is run in an fx-CG50 emulator on the calculator's real OS (from the
