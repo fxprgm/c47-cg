@@ -31,11 +31,6 @@ is done or found. Newest decisions at the top of each section.
   the 3,600 s per-chunk timeout, so the default run takes over two hours; the real comparison is
   `-v le,be` (5 minutes). Lower the controls' timeout or make le,be the default.
 
-- **Website screens of the units how-to**: upstream d4808599 rearranged the CONV menu (Time:,
-  Force: and Press: are new, other kinds moved), so hu-conv, hu-exit2 and hu-done are out of
-  date; the keys and the text of the how-to are still right. Rerun `tools/site_shots.py`
-  (fs-start changes too, the version) and commit the four screens.
-
 - **The website**: more tutorials (complex numbers, the solver, graphs, programs, saving and
   loading files, units and constants, statistics), each with its key script; the user wants
   CG50 keys next to the R47's, screens whole or cropped.
@@ -68,6 +63,12 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-29: website screens remade on C47 d4808599: four changed. fs-start (the version); hu-conv,
+  hu-exit2 and hu-done (the CONV menu: Time:, Force: and Press: are new, F&p: is gone, Energy:,
+  Power:, Struct:, Ymmv:, Misc:, FFF+: and Chef: moved). Mass:, Temp:, Length:, Area:, Volume:,
+  Angle: and Speed: kept their keys, and the menu's other two pages are still for calculating with
+  units, so the text of the units how-to and of the first steps stays as it was (read against the
+  new screens). The other 74 screens came out identical.
 - 2026-12-29: synced with C47 upstream d4808599 (71 commits: CSOLVE, the complex root of a program; SOLVE no longer takes a pole for a root and copes with functions of a limited domain and constant ones; Bessel J and Y of negative, large and near-integer orders fixed; f' and f" at a small x; formula parser fixes; PUTK's stack overflow fixed; "Repack RAM: SAVEST RESET LOADST" when the free memory is in too many pieces, "RAM is full" on an endless recursion; programs in files of more than 32,767 blocks; CONV and UNITS menus rearranged). The big-endian patch reworked for a renamed loop index in the program loader; the other two applied unchanged. PC build, key and layout scripts (only the version text changed), big-endian ppc (`-v le,be`: 94,519 tests, the same 1,874 width failures on both CPUs) and the emulator (start, keys, a graph, save, load, MENU and back, relaunch) all pass. The two new width failures are screenshot hashes of new upstream tests (`csolve_cov.txt`, `graphs_cov.txt`); without the layout patch all 94,519 pass.
 - 2026-12-27: synced with C47 upstream 85caeac6 (19 commits: D.MS angles too wide for the line keep their sign and degree digits, in the small font or with an exponent; the exponent limit RNG is 6144, not 6145; IRFRAC display searches each value once; ENTER's assignment can be cleared in user mode); the three patches applied unchanged. PC build, key and layout scripts (only the version text changed), big-endian ppc (`-v le,be`: 94,442 tests, the same 1,872 width failures on both CPUs) and the emulator (start, keys, a graph, save, load, MENU and back, relaunch) all pass. The one new width failure is a new upstream test (`drm_dms_time_cov.txt`, a 34-digit D.MS angle that fits 400 pixels but not 396); without the layout patch it passes.
 - 2026-12-25: website screens remade on C47 6fe9901b: eight changed. fs-start (the version); hg-stored,
