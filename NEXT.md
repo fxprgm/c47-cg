@@ -63,6 +63,7 @@ is done or found. Newest decisions at the top of each section.
 
 ## Done (newest first)
 
+- 2026-12-31: synced with C47 upstream 7b385c8d (19 commits: the PFX multipliers and CLENG set the prefix of a unit value (5 m with .k is 5 km); polar complex numbers show no false zeros in ALL and round right at a boundary; the alpha Misc menu rearranged and the card suit names put right; clearing S.CON also clears T47; three program files renamed to 8.3); the three patches applied unchanged. PC build, key and layout scripts (only the version text changed), big-endian ppc (`-v le,be`: 94,714 tests, the same 1,874 width failures on both CPUs) and the emulator (start, keys, a graph, save, load, MENU and back, relaunch) all pass. The website's screens were not remade.
 - 2026-12-29: website screens remade on C47 d4808599: four changed. fs-start (the version); hu-conv,
   hu-exit2 and hu-done (the CONV menu: Time:, Force: and Press: are new, F&p: is gone, Energy:,
   Power:, Struct:, Ymmv:, Misc:, FFF+: and Chef: moved). Mass:, Temp:, Length:, Area:, Volume:,
