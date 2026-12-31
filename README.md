@@ -79,7 +79,7 @@ press MENU or switch off, so it is as you left it next time.
 ## Testing
 
 - **Upstream's own test suite on a big-endian CPU:** `python3 tools/test_bigendian.py --arch ppc`
-  builds upstream's `src/testSuite` (94,714 tests) natively and for 32-bit big-endian PowerPC,
+  builds upstream's `src/testSuite` (94,793 tests) natively and for 32-bit big-endian PowerPC,
   runs it under qemu-user, and compares the two (setup at the top of the script).
   `patches/0002-big-endian-byte-order.patch` holds what it found (and `0003` keeps the test
   suite's screen buffer at 400x240 under the layout patch): program literals, the
